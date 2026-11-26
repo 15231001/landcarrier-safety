@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陆地航母 · 全方位安全分析 — 分体式飞行汽车的系统安全工程评估</title>
+<meta name="description" content="以系统安全工程方法（ARP4761A / SC-VTOL / STPA / FMEA / FTA）对小鹏汇天「陆地航母」分体式飞行汽车进行全方位安全分析：危险源识别、风险分析、关键技术剖析、验证与运行安全。">
+<meta name="author" content="刘宇彤 15231001 · 飞行汽车技术基础 课程作业-2">
+<meta name="theme-color" content="#072236">
+<meta property="og:title" content="陆地航母 · 全方位安全分析">
+<meta property="og:description" content="分体式飞行汽车的系统安全工程深度评估">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23072236'/><circle cx='11' cy='16' r='3.4' fill='%235fd0e6'/><circle cx='21' cy='16' r='3.4' fill='%230aa2b8'/><path d='M11 16h10' stroke='%23fff' stroke-width='1.6' stroke-dasharray='2 2'/></svg>">
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="dot"></span>陆地航母 · 全方位安全分析 <small>／刘宇彤 15231001</small></div>
+    <div class="spacer"></div>
+    <button class="btn-print" onclick="window.print()">打印 / 存为 PDF</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">System Safety Assessment · 2026</p>
+    <h1>分体式飞行汽车的<br><span class="accent">全方位安全分析</span></h1>
+    <p class="hero-sub">
+      以系统安全工程为主线，对「陆地航母」的陆行体、飞行体、对接界面与运行体系做一次完整的安全评估：
+      从功能危险到失效概率，从热失控到模式混淆，从设计验证到持续适航。
+    </p>
+
+    <dl class="meta">
+      <div><dt>分析对象</dt><dd>小鹏汇天 陆地航母<br>（分体式飞行汽车）</dd></div>
+      <div><dt>分析层级</dt><dd>整机系统 → 关键子系统<br>→ 关键技术与运行</dd></div>
+      <div><dt>方法体系</dt><dd>ARP4761A · SC-VTOL<br>STPA · FMEA · FTA</dd></div>
+      <div><dt>课程 · 作者</dt><dd>飞行汽车技术基础<br>刘宇彤 · 15231001<br><span style="color:#8fb3c9;font-size:12.5px">2026-11-26</span></dd></div>
+    </dl>
+
+    <div class="kpis">
+      <div class="kpi"><div class="n">24<span>项</span></div><div class="l">初步危险清单 PHL</div></div>
+      <div class="kpi"><div class="n">15<span>项</span></div><div class="l">功能危险评估 FHA</div></div>
+      <div class="kpi"><div class="n">14<span>条</span></div><div class="l">STPA 非安全控制行为</div></div>
+      <div class="kpi"><div class="n">12<span>项</span></div><div class="l">风险登记与闭环措施</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <p class="toc-title">目录</p>
+    <ol>
+      <li><a href="#abstract">摘要与核心结论</a></li>
+      <li><a href="#s1">1　范围、假设与方法</a></li>
+      <li><a href="#s2">2　系统与构型</a></li>
+      <li><a href="#s3">3　安全目标与适航基线</a></li>
+      <li><a href="#s4">4　危险源识别</a></li>
+      <li><a href="#s5">5　风险分析</a></li>
+      <li><a href="#s6">6　关键技术深度剖析</a></li>
+      <li><a href="#s7">7　验证与确认</a></li>
+      <li><a href="#s8">8　运行安全与持续适航</a></li>
+      <li><a href="#s9">9　风险矩阵与闭环</a></li>
+      <li><a href="#s10">10　对标与差距</a></li>
+      <li><a href="#s11">11　结论与建议</a></li>
+      <li><a href="#s12">12　附录</a></li>
+    </ol>
+  </aside>
+
+  <main>
+    <details class="toc-mobile">
+      <summary>目录 · 共 12 节</summary>
+      <ol>
+        <li><a href="#abstract">摘要与核心结论</a></li>
+        <li><a href="#s1">1　范围、假设与方法</a></li>
+        <li><a href="#s2">2　系统与构型</a></li>
+        <li><a href="#s3">3　安全目标与适航基线</a></li>
+        <li><a href="#s4">4　危险源识别</a></li>
+        <li><a href="#s5">5　风险分析</a></li>
+        <li><a href="#s6">6　关键技术深度剖析</a></li>
+        <li><a href="#s7">7　验证与确认</a></li>
+        <li><a href="#s8">8　运行安全与持续适航</a></li>
+        <li><a href="#s9">9　风险矩阵与闭环</a></li>
+        <li><a href="#s10">10　对标与差距</a></li>
+        <li><a href="#s11">11　结论与建议</a></li>
+        <li><a href="#s12">12　附录</a></li>
+      </ol>
+    </details>
+
+<section id="abstract">
+  <div class="sec-head"><span class="sec-num">00</span><h2>摘要与核心结论</h2></div>
+
+  <p class="lead">
+    「陆地航母」把一台六轮增程式汽车和一架载人电动垂直起降飞行器装进了同一个产品，并用一套自动对接机构把它们连成一体。
+    这件产品真正的安全难题，不是"飞机会不会掉下来"，而是<strong>两个产品、一个界面、一套人机关系</strong>叠加之后，
+    风险如何在耦合处生成、又如何在耦合处被阻断。本报告沿系统安全工程的完整链条，对这台机器做一次不留死角的检查。
+  </p>
+
+  <p>
+    承接作业-1 的选型结论：在现有可公开获取资料的载人飞行汽车中，陆地航母是少数采用"陆行体 + 飞行体"分体构型并进入型号合格审定流程的产品，
+    其陆行体需满足道路车辆法规、飞行体需满足航空适航要求，两者的安全体系在同一个产品内并存。这种并存既是它区别于 Joby S4、Archer Midnight、亿航 EH216-S 的特征，
+    也构成了本次分析的主线：<em>双模态产品的安全性，主要损失在界面上，而不是损失在部件上</em>。
+  </p>
+
+  <div class="finding">
+    <div class="fn">核心判断 01 · 界面风险</div>
+    <p>
+      分离/对接界面是本产品<strong>独有的灾难性危险源</strong>：它同时是结构连接、电气连接、能量通路与控制通路的交汇点，
+      任何单点失效都可能被放大成"空中误分离"或"未锁紧起飞"。ARP4761A 以"功能—失效"为核心的范式，对这类<em>多域同步、人机共处</em>的界面覆盖不足，
+      必须引入 STPA 做控制层面的交互分析（见 §5.3）。这是本次分析中方法层面最重要的结论。
+    </p>
+  </div>
+
+  <div class="finding">
+    <div class="fn">核心判断 02 · 冗余的真实边界</div>
+    <p>
+      六旋翼分布式电推进在单点、双点失效下仍有可控裕度，这是该构型的结构性优势。
+      但真正的破局点不在旋翼数量，而在<strong>共因失效</strong>：共享直流母线、共享冷却回路、同源飞控软件、同批次电芯、同一区域布置。
+      只要这些"共享"存在，独立失效假设就会失效，冗余就是纸面上的冗余。必须用 CCA + ZSA 逐条证伪（见 §5.4）。
+    </p>
+  </div>
+
+  <div class="finding">
+    <div class="fn">核心判断 03 · 人机关系</div>
+    <p>
+      它是有人驾驶的，却高度自动化。此时最大的风险不再是"系统会不会坏"，而是<strong>"人会不会在错误的时刻做正确的事"</strong>——
+      模式混淆、自动化依赖、超控权限边界不清、低空突发状况下的决策时间不足。
+      对策不是加告警，而是把安全性做成"驾驶员差错可容忍"的架构：包线保护 + 简化操纵 + 权限仲裁（见 §6.4）。
+    </p>
+  </div>
+
+  <div class="finding">
+    <div class="fn">核心判断 04 · 双重合规</div>
+    <p>
+      双模态意味着双重合规：飞行体走航空<strong>型号合格证（TC）</strong>路线，陆行体走道路机动车辆准入路线。
+      两条体系的失效概率量级、验证方法、责任主体都不同。更棘手的是，安全责任的边界会在"分离"那一刻发生转移——
+      谁对"已分离但仍在陆行体上方悬停"的状态负责，现有标准没有答案（见 §10.3）。
+    </p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><b>5</b><span>组最小割集（3 个一阶）</span></div>
+    <div class="stat"><b>7</b><span>个关键技术专题</span></div>
+    <div class="stat"><b>3</b><span>项建议设计更改</span></div>
+    <div class="stat"><b>3</b><span>项标准空白</span></div>
+  </div>
+
+  <div class="note key">
+    <span class="tag">一句话结论</span>
+    <p style="margin:0">
+      陆地航母在"单点失效可控性"上设计充裕，在<strong>界面耦合、共因失效、人为因素</strong>三类风险上仍显不足；
+      建议以 3 项设计更改（对接界面独立互锁、能量通路物理隔离、模式状态强提示）＋ 2 项运行限制（能见度/风限、分离作业区净空）
+      把剩余风险压到可接受水平，并就界面评估、责任边界等标准空白提出填补建议。
+    </p>
+  </div>
+</section>
+
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>范围、假设与方法</h2></div>
+
+  <p>
+    安全分析的第一件事不是找危险，而是<strong>画清边界</strong>。边界不清，危险就会在边界上"消失"——
+    既不在飞机的问题清单里，也不在汽车的问题清单里，最后变成谁都不管的那一类。本节先把系统边界、运行场景、数据口径和分析方法钉死。
+  </p>
+
+  <h3><span class="h3n">1.1</span>系统边界（SOD）</h3>
+
+  <p>本次分析纳入以下五类对象，其余视为环境或外部系统：</p>
+
+  <div class="tw">
+    <table>
+      <caption>表 1-1　分析边界划分</caption>
+      <thead><tr><th style="width:16%">类别</th><th style="width:44%">纳入分析的对象</th><th>边界外（仅作为接口/环境考虑）</th></tr></thead>
+      <tbody>
+        <tr><td><b>飞行体</b></td><td>机体结构、六旋翼电推进、飞控与作动、能源与配电、航电与显示、整机回收装置、乘员约束</td><td>空域管理主体、气象服务</td></tr>
+        <tr><td><b>陆行体</b></td><td>底盘与六轮驱动、增程器、动力电池、车载充电、座舱、承载与锁紧平台</td><td>公共道路其他交通参与者</td></tr>
+        <tr><td><b>对接界面</b></td><td>机械锁止、电气/数据连接器、对准导引、位姿传感、互锁逻辑、分离能源</td><td>—</td></tr>
+        <tr><td><b>运行体系</b></td><td>驾驶员/操作员、地面保障、维修、C2 数据链、起降场地</td><td>城市低空航路网本体</td></tr>
+        <tr><td><b>保障体系</b></td><td>持续适航、SMS、训练、应急响应</td><td>保险与法律责任划分</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="h3n">1.2</span>运行概念与任务剖面</h3>
+
+  <p>
+    典型任务为"城市/城际低空点对点运输"：陆行体载着飞行体行驶至起降点，飞行体分离后垂直起飞，完成巡航后返回并重新对接。
+    任务剖面共分 <strong>5 个关键阶段</strong>，每个阶段的危险集合完全不同——这是后续 FHA 按阶段展开的原因。
+  </p>
+
+  <div class="fig">
+    <svg viewBox="0 0 760 300" role="img" aria-label="陆地航母任务剖面示意图">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f2f8fd"/><stop offset="1" stop-color="#ffffff"/>
+        </linearGradient>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1668dc"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="300" fill="url(#sky)"/>
+      <!-- ground -->
+      <line x1="20" y1="250" x2="740" y2="250" stroke="#cbd6e0" stroke-width="1.5"/>
+      <g stroke="#e2e9f0" stroke-width="1" stroke-dasharray="3 5">
+        <line x1="20" y1="200" x2="740" y2="200"/><line x1="20" y1="150" x2="740" y2="150"/><line x1="20" y1="100" x2="740" y2="100"/><line x1="20" y1="50" x2="740" y2="50"/>
+      </g>
+      <!-- altitude labels -->
+      <g font-family="monospace" font-size="9" fill="#9fb1c1">
+        <text x="24" y="247">0 m</text><text x="24" y="197">100 m</text><text x="24" y="147">300 m</text><text x="24" y="97">600 m</text><text x="24" y="47">1000 m</text>
+      </g>
+      <!-- trajectory -->
+      <path d="M60 250 L150 250 C196 250 210 168 262 150 L470 150 C520 150 530 250 574 250 L700 250"
+            fill="none" stroke="#1668dc" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ar)"/>
+      <!-- phase boundaries -->
+      <g stroke="#b9c8d6" stroke-width="1" stroke-dasharray="4 4">
+        <line x1="150" y1="250" x2="150" y2="60"/>
+        <line x1="262" y1="150" x2="262" y2="60"/>
+        <line x1="470" y1="150" x2="470" y2="60"/>
+        <line x1="574" y1="250" x2="574" y2="60"/>
+      </g>
+      <!-- phase labels -->
+      <g font-size="10.5" fill="#33475b" text-anchor="middle" font-family="sans-serif">
+        <text x="105" y="286">① 陆行 / 进场</text>
+        <text x="206" y="286">② 分离 · 起飞</text>
+        <text x="366" y="286">③ 爬升 · 巡航</text>
+        <text x="518" y="286">④ 下降 · 进场</text>
+        <text x="645" y="286">⑤ 着陆 · 再对接</text>
+      </g>
+      <g font-size="10" fill="#0d8f74" text-anchor="middle" font-family="sans-serif">
+        <text x="216" y="140">悬停 / 构型转换</text>
+      </g>
+      <!-- markers -->
+      <g fill="#0aa2b8">
+        <circle cx="150" cy="250" r="4.5"/><circle cx="262" cy="150" r="4.5"/><circle cx="470" cy="150" r="4.5"/><circle cx="574" cy="250" r="4.5"/>
+      </g>
+    </svg>
+    <div class="figcap">
+      <b>图 1-1</b>　任务剖面与危险集中区。②分离/起飞与⑤着陆/再对接是地面作业阶段，却是全任务中"人-机-物"空间重叠最严重、<br>
+      也是自动化程度最低的两个环节，历史事故率在同类作业中显著偏高。
+    </div>
+  </div>
+
+  <p>
+    需要注意，剖面里有两个"非飞行"却高危的阶段：<strong>②分离起飞</strong>与<strong>⑤着陆再对接</strong>。
+    此时飞行体可能已经启动旋翼，而地面上有人员、车辆、加油/充电设备；自动化程度最低、视觉遮挡最多、人员最容易产生"它还没动"的错觉。
+    FHA 若只按"飞行阶段"展开，这两个阶段的危险会被系统性低估。
+  </p>
+
+  <h3><span class="h3n">1.3</span>方法组合</h3>
+
+  <p>
+    没有一种方法能单独覆盖这类产品。本次采用"主线 + 补位"的组合：以 ARP4761A 的 <strong>PHL → FHA → PSSA → SSA</strong> 为主干保证可审定性，
+    用 STPA 补足控制交互，用 FMEA/FTA 做定量与割集，用 CCA/ZSA 处理共因与区域，用 SORA 的思路处理运行风险，陆行部分对齐 ISO 26262。
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 1-2　方法组合与分工</caption>
+      <thead><tr><th style="width:15%">方法</th><th style="width:25%">回答的问题</th><th style="width:28%">在本产品上的落点</th><th>局限与补位</th></tr></thead>
+      <tbody>
+        <tr><td><b>PHL</b></td><td>可能出什么事？</td><td>全生命周期危险清单（24 项）</td><td>定性、不排序 → 由 FHA 分级</td></tr>
+        <tr><td><b>FHA</b></td><td>功能失效的后果有多严重？</td><td>功能级失效 → 严重度 → DAL（15 项）</td><td>只看"失效"，不看"交互" → STPA 补位</td></tr>
+        <tr><td><b>FTA</b></td><td>顶事件如何被组合触发？</td><td>空中失控坠地、空中误分离</td><td>依赖失效率数据 → 以割集定性为主</td></tr>
+        <tr><td><b>FMEA</b></td><td>单点部件失效的模式与影响？</td><td>10 项关键件，含 RPN 排序</td><td>难覆盖软件与共因 → CCA 补位</td></tr>
+        <tr><td><b>STPA</b></td><td>控制行为在什么上下文下不安全？</td><td>对接/分离、模式转换、超控、调度（14 条 UCA）</td><td>不产出概率 → 与 FTA 互补</td></tr>
+        <tr><td><b>CCA / ZSA</b></td><td>冗余为何可能同时失效？</td><td>母线、冷却、软件、电芯、区域布置</td><td>需设计资料 → 以公开信息推定</td></tr>
+        <tr><td><b>SORA</b></td><td>运行场景的风险是否可接受？</td><td>地面/空中风险区、人口密度、应急响应</td><td>面向无人运行 → 有人驾驶需裁剪</td></tr>
+        <tr><td><b>ISO 26262</b></td><td>道路车辆的功能安全？</td><td>陆行体驱动、制动、转向（ASIL 分解）</td><td>不覆盖航空失效模式 → 与 ARP 并行</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="h3n">1.4</span>数据口径与假设</h3>
+
+  <div class="note warn">
+    <span class="tag">重要说明</span>
+    <p style="margin:0">
+      产品尚未公开完整技术资料，本报告参数取自企业公开披露与公开报道，未公开项按同类机型工程经验假设，并以 <b>★</b> 标注。
+      所有概率与 RPN 数值仅用于<strong>相对排序与教学演示</strong>，不构成适航符合性证据。真实评估需以设计保证资料（DAL 分配表、FMEA 工作表、试飞数据）为准。
+    </p>
+  </div>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 1-3　主要参数与数据来源口径</caption>
+      <thead><tr><th style="width:26%">参数</th><th style="width:22%">取值</th><th style="width:14%">口径</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>构型</td><td>陆行体 + 飞行体，分体式</td><td>公开</td><td>自动分离/对接</td></tr>
+        <tr><td>飞行体动力</td><td>分布式电推进，六旋翼 ★</td><td>推定</td><td>按公开影像与同类构型推定，待确认</td></tr>
+        <tr><td>乘员</td><td>2 人（1 驾驶 + 1 乘员）★</td><td>推定</td><td>影响乘员安全目标与应急撤离设计</td></tr>
+        <tr><td>陆行体驱动</td><td>六轮全驱 + 增程式</td><td>公开</td><td>增程器为飞行体提供地面补能</td></tr>
+        <tr><td>任务航时</td><td>约 20–25 min / 单架次 ★</td><td>推定</td><td>决定备降裕度与电池放电深度</td></tr>
+        <tr><td>审定路径</td><td>飞行体 TC（特殊适航要求）</td><td>公开</td><td>陆行体另行满足道路车辆准入</td></tr>
+        <tr><td>失效概率目标</td><td>灾难级 ≤ 1×10⁻⁹ / 飞行小时</td><td>标准</td><td>对齐 SC-VTOL-01 VTOL.2510</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="h3n">1.5</span>标准基线</h3>
+
+  <p>分析所依据的标准分为四层，从"怎么造"到"怎么飞"逐层收口：</p>
+
+  <div class="cards c4">
+    <div class="card"><span class="k">Layer 1 · 流程</span><h4>ARP4754B / ARP4761A</h4><p>系统研制保证流程与安全性评估方法，是整条分析链的骨架。</p></div>
+    <div class="card"><span class="k">Layer 2 · 适航</span><h4>SC-VTOL-01 / 特殊适航要求</h4><p>载人 VTOL 的专用条件，规定失效状态分类与概率目标。</p></div>
+    <div class="card"><span class="k">Layer 3 · 软硬件</span><h4>DO-178C / DO-254</h4><p>机载软件与复杂电子硬件的研制保证，决定 DAL 能否落地。</p></div>
+    <div class="card"><span class="k">Layer 4 · 专项</span><h4>DO-311A / DO-326A</h4><p>锂电池系统安全与航空网络安全，对应本产品两大新型风险。</p></div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>系统与构型</h2></div>
+
+  <p>
+    做安全分析之前，必须先把"这东西到底是什么"讲清楚。陆地航母不是"会飞的汽车"，也不是"能装进车里的飞机"，
+    它是一个<strong>由两个独立可运行体通过标准化界面耦合而成的系统</strong>。这个定义直接决定了危险源分布：凡是"两个体各自都没问题、合在一起才出问题"的地方，就是本次分析的重点。
+  </p>
+
+  <h3><span class="h3n">2.1</span>构型与系统架构</h3>
+
+  <p>
+    陆行体是六轮全驱的增程式车辆，承担地面运输、能量补给与飞行体承载；飞行体是纯电多旋翼载人飞行器，承担全部空中任务；
+    两者通过一套自动对接机构完成机械锁止、电气连通与数据握手。三者的关系不是"主机—附件"，而是<strong>三个都需要独立安全性论证的子系统</strong>。
+  </p>
+
+  <div class="fig">
+    <svg viewBox="0 0 760 350" role="img" aria-label="陆地航母系统架构与三域接口">
+      <defs>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1668dc"/>
+        </marker>
+        <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#c25b12"/>
+        </marker>
+      </defs>
+
+      <!-- 陆行体 -->
+      <rect x="14" y="34" width="206" height="286" rx="10" fill="#f6f9fb" stroke="#cbd6e0"/>
+      <text x="28" y="56" font-size="12.5" font-weight="700" fill="#0b1a26" font-family="sans-serif">陆行体 (Ground Module)</text>
+      <g font-size="10.5" fill="#33475b" font-family="sans-serif">
+        <rect x="26" y="68" width="182" height="34" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="36" y="89">增程器 / 发电单元</text>
+        <rect x="26" y="110" width="182" height="34" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="36" y="131">动力电池与配电</text>
+        <rect x="26" y="152" width="182" height="34" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="36" y="173">六轮驱动 / 制动 / 转向</text>
+        <rect x="26" y="194" width="182" height="34" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="36" y="215">座舱 / 人机界面</text>
+        <rect x="26" y="236" width="182" height="34" rx="5" fill="#eef6f4" stroke="#0d8f74"/><text x="36" y="257" fill="#0a6d59">承载与锁紧平台</text>
+        <rect x="26" y="278" width="182" height="30" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="36" y="297">充电 / 补能接口</text>
+      </g>
+
+      <!-- 对接界面 -->
+      <rect x="262" y="34" width="196" height="286" rx="10" fill="#fdf7f0" stroke="#d1641f" stroke-dasharray="6 4"/>
+      <text x="276" y="56" font-size="12.5" font-weight="700" fill="#a8480a" font-family="sans-serif">对接界面 (Interface)</text>
+      <g font-size="10.5" fill="#5c3a20" font-family="sans-serif">
+        <circle cx="284" cy="80" r="2.6" fill="#c25b12"/><text x="293" y="84">机械锁止 ×2（冗余）</text>
+        <circle cx="284" cy="106" r="2.6" fill="#c25b12"/><text x="293" y="110">电气连接器（高压）</text>
+        <circle cx="284" cy="132" r="2.6" fill="#c25b12"/><text x="293" y="136">数据总线 / 握手</text>
+        <circle cx="284" cy="158" r="2.6" fill="#c25b12"/><text x="293" y="162">位姿与锁位传感</text>
+        <circle cx="284" cy="184" r="2.6" fill="#c25b12"/><text x="293" y="188">对准导引机构</text>
+        <circle cx="284" cy="210" r="2.6" fill="#c25b12"/><text x="293" y="214">互锁逻辑（禁止误分离）</text>
+        <circle cx="284" cy="236" r="2.6" fill="#c25b12"/><text x="293" y="240">独立分离能源</text>
+        <circle cx="284" cy="262" r="2.6" fill="#c25b12"/><text x="293" y="266">应急手动释放</text>
+      </g>
+      <text x="360" y="300" font-size="9.5" fill="#a8480a" text-anchor="middle" font-family="sans-serif">↑ 全系统唯一的三域耦合点</text>
+
+      <!-- 飞行体 -->
+      <rect x="502" y="34" width="244" height="286" rx="10" fill="#f3f8fe" stroke="#9dbedd"/>
+      <text x="516" y="56" font-size="12.5" font-weight="700" fill="#0b1a26" font-family="sans-serif">飞行体 (Air Module)</text>
+      <g font-size="10.5" fill="#33475b" font-family="sans-serif">
+        <rect x="514" y="68" width="220" height="34" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="524" y="89">飞控计算机 ×3（表决）</text>
+        <rect x="514" y="110" width="220" height="34" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="524" y="131">分布式电推进 ×6（桨/电机/电调）</text>
+        <rect x="514" y="152" width="220" height="34" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="524" y="173">动力电池与高压配电</text>
+        <rect x="514" y="194" width="220" height="34" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="524" y="215">航电 / 显示 / 导航</text>
+        <rect x="514" y="236" width="220" height="34" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="524" y="257">整机回收 / 应急能源</text>
+        <rect x="514" y="278" width="220" height="30" rx="5" fill="#fff" stroke="#dbe4ec"/><text x="524" y="297">乘员约束与座舱结构</text>
+      </g>
+
+      <!-- links -->
+      <path d="M208 150 H256" stroke="#1668dc" stroke-width="1.8" marker-end="url(#a2)" marker-start="url(#a2)"/>
+      <path d="M462 150 H498" stroke="#1668dc" stroke-width="1.8" marker-end="url(#a2)" marker-start="url(#a2)"/>
+      <text x="232" y="142" font-size="9" fill="#0e4c9e" text-anchor="middle" font-family="sans-serif">能量</text>
+      <text x="480" y="142" font-size="9" fill="#0e4c9e" text-anchor="middle" font-family="sans-serif">能量</text>
+      <path d="M208 250 H256" stroke="#c25b12" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a3)" marker-start="url(#a3)"/>
+      <path d="M462 250 H498" stroke="#c25b12" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a3)" marker-start="url(#a3)"/>
+      <text x="232" y="242" font-size="9" fill="#a8480a" text-anchor="middle" font-family="sans-serif">数据</text>
+      <text x="480" y="242" font-size="9" fill="#a8480a" text-anchor="middle" font-family="sans-serif">数据</text>
+    </svg>
+    <div class="figcap">
+      <b>图 2-1</b>　系统架构与三域接口。所有跨体功能都必须穿过中间的对接界面，<br>
+      这使该界面成为全系统<strong>唯一同时承载结构载荷、高压电能与控制数据的节点</strong>——也是共因失效最可能发生的位置。
+    </div>
+  </div>
+
+  <h3><span class="h3n">2.2</span>功能清单与 DAL 分配</h3>
+
+  <p>
+    按 ARP4754A 的做法，先把系统功能拆到"可分配失效状态"的粒度，再由 FHA 结果反推研制保证等级（DAL）。
+    下表是本报告的功能基线，共 12 项主功能；DAL 一列是<strong>由后续 §4.2 的 FHA 结论反填</strong>的，不是先验给定。
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>表 2-1　主功能清单与研制保证等级</caption>
+      <thead>
+        <tr><th style="width:7%">编号</th><th style="width:26%">功能</th><th style="width:19%">主要实现</th><th style="width:30%">功能失效的最坏后果</th><th style="width:9%" class="c">DAL</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>F1</code></td><td>产生并分配升力/推力</td><td>6×（电机+电调+桨）</td><td>失去姿态控制，不可控坠地</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td><code>F2</code></td><td>姿态与轨迹控制</td><td>三余度飞控 + 作动</td><td>失控、超出飞行包线</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td><code>F3</code></td><td>提供电能（飞行段）</td><td>动力电池 + 高压配电</td><td>推力丧失、迫降或坠地</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td><code>F4</code></td><td>能量补给（地面）</td><td>增程器 / 充电接口</td><td>起飞前能量不足（可探测）</td><td class="c"><span class="dal">C</span></td></tr>
+        <tr><td><code>F5</code></td><td>承载与锁紧飞行体</td><td>锁紧平台 + 机械锁</td><td>运输中移位、分离时卡滞</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td><code>F6</code></td><td>自动分离 / 对接</td><td>导引 + 锁止 + 互锁</td><td>空中误分离、未锁紧起飞</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td><code>F7</code></td><td>提供人机界面与告警</td><td>显示 / 音视告警</td><td>驾驶员态势丧失、误操作</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td><code>F8</code></td><td>导航与定位</td><td>GNSS/INS 组合</td><td>偏航、进入禁飞区</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td><code>F9</code></td><td>探测与避让（DAA）</td><td>感知 + 告警 + 建议避让</td><td>空中相撞</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td><code>F10</code></td><td>通信与指挥（C2）</td><td>数据链 + 地面站</td><td>失去指挥，依赖自主返航</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td><code>F11</code></td><td>应急回收</td><td>整机降落伞 / 应急能源</td><td>无法终止下坠</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td><code>F12</code></td><td>乘员保护</td><td>约束系统 + 吸能结构</td><td>坠撞中乘员致命伤</td><td class="c"><span class="dal">B</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    可以看到 DAL A 集中在三处：<strong>推力、姿态、能量</strong>，外加两个界面功能（F5 锁紧、F6 分离对接）。
+    后两项被定为 A 级，是本报告的一个关键判断：它们平时"不工作"，一旦失效却直接通向灾难性后果，
+    而实践中这类"静态功能"最容易在验证中被降低关注度。
+  </p>
+
+  <h3><span class="h3n">2.3</span>能量流与能量安全</h3>
+
+  <p>
+    本产品的能量结构比常规 eVTOL 更复杂：陆行体既有增程器（化学能→电能），又有大容量动力电池；飞行体有自己的电池组；
+    两者在对接时通过高压连接器连通。于是形成三条能量通路，每条都有独立的危险：
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 2-2　能量通路与对应危险</caption>
+      <thead><tr><th style="width:22%">通路</th><th style="width:30%">正常功能</th><th>失效后的危险</th></tr></thead>
+      <tbody>
+        <tr><td><b>地面补能</b></td><td>增程器/电网 → 飞行体电池</td><td>过充、连接器带电插拔拉弧、接地不良导致触电</td></tr>
+        <tr><td><b>对接直供</b></td><td>陆行体电池 → 飞行体配电（可选）</td><td>高压串扰、绝缘失效、单点故障向两侧扩散</td></tr>
+        <tr><td><b>飞行自供</b></td><td>飞行体电池 → 6 路电调</td><td>热失控、电压跌落、单包失效导致推力不对称</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note risk">
+    <span class="tag">风险提示</span>
+    <p style="margin:0">
+      "对接直供"是效率设计，也是安全负担：它把两个独立产品的<strong>高压系统在物理上连成一体</strong>。
+      一旦采用，就必须回答"一侧绝缘失效是否会击穿另一侧"、"接地参考点在哪"、"分离瞬间的带电切断顺序"这三个问题。
+      建议在设计中把该通路做成<strong>常开隔离 + 单向供电</strong>，或直接取消，仅保留地面慢充。
+    </p>
+  </div>
+
+  <h3><span class="h3n">2.4</span>控制流与权限仲裁</h3>
+
+  <p>
+    控制层面有四个"指挥者"：驾驶员、飞控、地面调度/地面站、对接机构控制器。正常运行时尚可协调，
+    异常时谁说了算，必须有明确的<strong>权限仲裁（authority arbitration）</strong>规则。这是 STPA 分析的核心对象（§5.3），
+    也是本产品与常规直升机最大的差异——它的控制器数量多、层级深、且跨体分布。
+  </p>
+
+  <ol class="steps">
+    <li><b>驾驶员</b>：最高权限，但受包线保护限制；可通过"一键悬停/一键返航"降级为监督者。</li>
+    <li><b>飞控（3× 表决）</b>：执行层，负责姿态、限幅、失效重构；对驾驶员输入做合理性裁剪。</li>
+    <li><b>地面站 / 调度</b>：提供航路、气象、空域信息，不具备直接操纵权，但可下发"禁飞/返航"指令。</li>
+    <li><b>对接机构控制器</b>：仅在"对接/分离"模式下激活，对锁止与互锁拥有独占权限，可<em>否决</em>驾驶员的起飞请求。</li>
+  </ol>
+
+  <p>
+    第 4 条是关键设计：对接控制器必须具备<strong>否决权</strong>，否则"未锁紧起飞"这类危险无法在架构层阻断。
+    但否决权同时带来新问题——误否决会导致任务中断，飞行员可能产生"绕过它"的动机，这又回到人为因素（§6.4）。
+  </p>
+
+  <h3><span class="h3n">2.5</span>与同类产品的构型对比</h3>
+
+  <div class="tw">
+    <table>
+      <caption>表 2-3　载人 eVTOL / 飞行汽车构型对比（公开资料整理）</caption>
+      <thead>
+        <tr><th style="width:16%">产品</th><th style="width:15%">构型</th><th style="width:14%">驾驶方式</th><th style="width:15%">冗余策略</th><th style="width:20%">取证路径</th><th>独有安全挑战</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>陆地航母</b></td><td>分体式，陆行体 + 六旋翼飞行体</td><td>有人驾驶</td><td>多旋翼 + 三余度飞控</td><td>飞行体 TC（特殊适航要求）+ 车辆准入</td><td>双模态界面、双重合规</td></tr>
+        <tr><td>Joby S4</td><td>倾转旋翼</td><td>双飞行员</td><td>6 倾转旋翼、多余度</td><td>FAA Powered-Lift</td><td>倾转机构卡滞、模式转换</td></tr>
+        <tr><td>Archer Midnight</td><td>升力+巡航复合翼</td><td>单飞行员</td><td>多旋翼 + 推进冗余</td><td>FAA Powered-Lift</td><td>升力/巡航转换、单飞行员负荷</td></tr>
+        <tr><td>亿航 EH216-S</td><td>多旋翼（双座）</td><td>无人驾驶（自主）</td><td>多旋翼 + 双冗余飞控</td><td>CAAC TC/AC/PC</td><td>无飞行员兜底、地面调度依赖</td></tr>
+        <tr><td>Volocopter VoloCity</td><td>多旋翼</td><td>有人驾驶</td><td>多旋翼冗余</td><td>EASA SC-VTOL</td><td>噪声与城市运行限制</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    对比之后可以看出陆地航母的安全定位：它比 EH216-S 多了一个"人"作为最终兜底，比 Joby S4 少了一套复杂的倾转机构，
+    但<strong>独有地多了一个界面</strong>。换句话说，它用"界面复杂度"换掉了"构型复杂度"。
+    这笔交易划不划算，取决于界面能不能被设计成"失效可隔离、状态可观测、误操作可阻断"——这正是第 6.3 节要回答的问题。
+  </p>
+</section>
+
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>安全目标与适航基线</h2></div>
+
+  <p>
+    安全分析必须有一个"合格线"。这条线不是拍脑袋定的，而是由失效状态的严重程度反推允许的发生概率，
+    再由概率反推研制保证等级、验证深度与运行限制。本节把这条线画出来，后面所有分析都对着这条线做判断。
+  </p>
+
+  <h3><span class="h3n">3.1</span>失效状态分类与概率目标</h3>
+
+  <div class="tw">
+    <table>
+      <caption>表 3-1　失效状态分类、概率目标与研制保证等级（对齐 SC-VTOL-01）</caption>
+      <thead>
+        <tr><th style="width:15%">分类</th><th style="width:31%">后果定义</th><th style="width:17%" class="c">允许概率（/飞行小时）</th><th style="width:8%" class="c">DAL</th><th>对应本产品示例</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="sev cat">灾难性</span></td><td>多人死亡、机体损毁</td><td class="c">≤ 1×10⁻⁹</td><td class="c"><span class="dal">A</span></td><td>空中失控坠地、空中解体、空中误分离</td></tr>
+        <tr><td><span class="sev haz">危险</span></td><td>大幅降低安全裕度，少数人严重伤害</td><td class="c">≤ 1×10⁻⁷</td><td class="c"><span class="dal">B</span></td><td>单发失效后迫降、不可控偏航出界</td></tr>
+        <tr><td><span class="sev maj">重要</span></td><td>降低安全裕度，轻伤或任务中断</td><td class="c">≤ 1×10⁻⁵</td><td class="c"><span class="dal">C</span></td><td>显示失效、导航降级、单包电池隔离</td></tr>
+        <tr><td><span class="sev min">次要</span></td><td>轻微影响，无伤害</td><td class="c">≤ 1×10⁻³</td><td class="c"><span class="dal">D</span></td><td>告警误报、非关键参数漂移</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    这里有一个容易被忽略的细节：灾难级的 10⁻⁹ 是<strong>"每飞行小时"</strong>的指标，而不是"每架次"。
+    本产品单架次仅 20–25 分钟，换算下来允许的每架次概率约为 4×10⁻¹⁰。如果把地面作业阶段也算进暴露时间，
+    实际的分母应当包含"分离准备 + 再对接"的地面时长——这两个阶段恰恰是人因风险最高的时段。
+  </p>
+
+  <div class="note">
+    <span class="tag">方法要点</span>
+    <p style="margin:0">
+      计算暴露时间时，建议采用<strong>"任务小时"而非"飞行小时"</strong>作为分母：从陆行体抵达起降点、开始分离准备，到再对接完成、飞行体断电为止。
+      这会略微收紧指标，但更符合实际风险暴露结构，也能避免"地面阶段无人统计"的盲区。
+    </p>
+  </div>
+
+  <h3><span class="h3n">3.2</span>审定基础与适用标准</h3>
+
+  <p>飞行体走的是"专用条件/特殊适航要求"路线，因为现有 CS-23/Part 23 并未覆盖分布式电推进载人 VTOL。实际适用的文件链条如下：</p>
+
+  <div class="cards">
+    <div class="card"><span class="k">适航专用条件</span><h4>SC-VTOL-01 及国内对应要求</h4><p>定义失效状态分类、概率目标、结构与乘员保护要求，是本产品最核心的合格线。</p></div>
+    <div class="card"><span class="k">安全性评估</span><h4>ASTM F3230 / ARP4761A</h4><p>规定 eVTOL 安全性评估的流程与可接受方法，支撑 FHA→PSSA→SSA 的证据链。</p></div>
+    <div class="card"><span class="k">电池专项</span><h4>DO-311A</h4><p>可充锂电池系统的安装与测试要求，重点是热失控的"不蔓延"判据。</p></div>
+    <div class="card"><span class="k">网络安全</span><h4>DO-326A / DO-356A</h4><p>适航安全流程与持续适航，覆盖数据链、软件更新与地面站接入。</p></div>
+    <div class="card"><span class="k">道路车辆</span><h4>GB 7258 / ISO 26262</h4><p>陆行体的准入与功能安全，ASIL 等级需与航空 DAL 做映射与裁剪。</p></div>
+    <div class="card"><span class="k">运行管理</span><h4>无人驾驶航空器飞行管理暂行条例</h4><p>空域、适飞空域、运行许可与操控人员资质的上位依据。</p></div>
+  </div>
+
+  <h3><span class="h3n">3.3</span>双重合规带来的三个冲突</h3>
+
+  <p>
+    把航空和汽车两套安全体系塞进一个产品，不是"两个都满足"这么简单。两者在<strong>失效概率量级、验证方法、责任主体</strong>上存在结构性差异，
+    会在三个地方产生真实冲突：
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 3-2　航空与汽车安全体系的冲突点</caption>
+      <thead><tr><th style="width:18%">冲突维度</th><th style="width:29%">航空侧（飞行体）</th><th style="width:29%">汽车侧（陆行体）</th><th>冲突表现</th></tr></thead>
+      <tbody>
+        <tr><td>概率量级</td><td>灾难 10⁻⁹/h</td><td>ASIL D 定性 + 定量 FTTI</td><td>同一部件在两侧需不同证据强度，难以复用</td></tr>
+        <tr><td>验证方法</td><td>DO-178C 目标导向、独立 DER 审查</td><td>ISO 26262 流程审核、抽样测试</td><td>软件基线、工具鉴定、配置管理各一套</td></tr>
+        <tr><td>责任主体</td><td>型号持有人 + 驾驶员</td><td>整车企业 + 驾驶人</td><td>分离瞬间责任转移点无标准定义</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    第三条最棘手。设想一个场景：飞行体已解锁、悬停在陆行体正上方 5 m，此时陆行体因驾驶员误操作开始移动。
+    这属于"航空运行中的地面车辆干扰"，还是"道路交通中的航空器侵入"？两套法规都管得着，又都管不全。
+    本报告在 §10.3 把它列为需要标准填补的空白之一。
+  </p>
+
+  <h3><span class="h3n">3.4</span>安全目标（SAO）</h3>
+
+  <p>把上面所有约束翻译成可验证的陈述句，得到 8 条安全目标。后续每一处设计措施，都应能追溯到其中至少一条：</p>
+
+  <div class="tw">
+    <table>
+      <caption>表 3-3　安全目标与验证方式</caption>
+      <thead><tr><th style="width:8%">编号</th><th style="width:45%">安全目标</th><th style="width:12%">主要来源</th><th>验证方式</th></tr></thead>
+      <tbody>
+        <tr><td><code>SAO-1</code></td><td>在任何单点失效及指定的双点失效下，飞行体保持可控并具备安全着陆能力</td><td>SC-VTOL</td><td>失效注入试飞 + 六自由度仿真</td></tr>
+        <tr><td><code>SAO-2</code></td><td>飞行中不得发生非指令分离；地面未锁紧时不得允许起飞</td><td>F5/F6</td><td>互锁逻辑验证 + 故障树定量</td></tr>
+        <tr><td><code>SAO-3</code></td><td>电池热失控不得蔓延至相邻模组，且须向乘员提供≥5 min 撤离时间</td><td>DO-311A</td><td>针刺/外短/过充触发试验</td></tr>
+        <tr><td><code>SAO-4</code></td><td>灾难性失效的组合概率不超过 1×10⁻⁹/飞行小时</td><td>VTOL.2510</td><td>FTA 割集 + CCA 修正</td></tr>
+        <tr><td><code>SAO-5</code></td><td>驾驶员在单一故障叠加一次差错下，仍能通过包线保护避免失控</td><td>人因</td><td>人在环仿真 + 试飞员评估</td></tr>
+        <tr><td><code>SAO-6</code></td><td>关键状态（已锁/未锁、飞行/地面模式）必须可被驾驶员直接观测且不可歧义</td><td>F7</td><td>告警逻辑评审 + 认知走查</td></tr>
+        <tr><td><code>SAO-7</code></td><td>外部网络攻击不得导致非指令操纵或关键系统失效</td><td>DO-326A</td><td>渗透测试 + 威胁建模</td></tr>
+        <tr><td><code>SAO-8</code></td><td>坠撞条件下乘员损伤不超过可生存限值（含 26 g 座椅工况）</td><td>乘员保护</td><td>坠撞试验 + 仿真</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    八条目标中，SAO-2 与 SAO-6 是本产品特有的——它们都指向"界面"和"状态可见性"，而不是传统的"部件可靠性"。
+    这也印证了摘要中的判断：<strong>这台机器的安全短板，长在它独有的地方</strong>。
+  </p>
+</section>
+
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>危险源识别</h2></div>
+
+  <p>
+    危险识别的质量，取决于<strong>提问的角度是否足够多</strong>。只问"什么会坏"会漏掉人为差错，只问"人会怎么错"会漏掉共因失效，
+    只问"飞行阶段"会漏掉地面作业。本节先用一份覆盖全生命周期的初步危险清单（PHL）做广度扫描，再用功能危险评估（FHA）做深度分级。
+  </p>
+
+  <h3><span class="h3n">4.1</span>初步危险清单（PHL）</h3>
+
+  <p>
+    共识别 24 项危险，按"空中—地面—体系"三类排列。严重度为初始判断，会在 §4.2 与 §5 中被修正。
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 4-1　初步危险清单（PHL，24 项）</caption>
+      <thead>
+        <tr><th style="width:7%" class="c">编号</th><th style="width:42%">危险描述</th><th style="width:14%">发生阶段</th><th style="width:23%">可能后果</th><th class="c">严重度</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c"><code>H01</code></td><td>单套旋翼单元（电机/电调/桨）失效</td><td>全飞行阶段</td><td>推力不对称，姿态扰动</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H02</code></td><td>相邻两套旋翼同时失效</td><td>悬停 / 爬升</td><td>不可控偏转，坠落</td><td class="c"><span class="sev cat">灾难</span></td></tr>
+        <tr><td class="c"><code>H03</code></td><td>单台飞控计算机失效</td><td>全飞行阶段</td><td>余度降级，任务中止</td><td class="c"><span class="sev maj">重要</span></td></tr>
+        <tr><td class="c"><code>H04</code></td><td>飞控共因失效（同源软件/共同电源）</td><td>全飞行阶段</td><td>失去姿态控制，坠地</td><td class="c"><span class="sev cat">灾难</span></td></tr>
+        <tr><td class="c"><code>H05</code></td><td>动力电池热失控</td><td>全飞行阶段</td><td>起火、推力丧失</td><td class="c"><span class="sev cat">灾难</span></td></tr>
+        <tr><td class="c"><code>H06</code></td><td>高压母线短路 / 配电失效</td><td>全飞行阶段</td><td>全部推力丧失</td><td class="c"><span class="sev cat">灾难</span></td></tr>
+        <tr><td class="c"><code>H07</code></td><td>桨叶或结构件疲劳断裂</td><td>巡航</td><td>抛射物、动不平衡</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H08</code></td><td>飞行中非指令分离</td><td>悬停 / 低空</td><td>结构干涉、空中解体</td><td class="c"><span class="sev cat">灾难</span></td></tr>
+        <tr><td class="c"><code>H09</code></td><td>未锁紧即起飞</td><td>起飞</td><td>飞行体脱落或倾覆</td><td class="c"><span class="sev cat">灾难</span></td></tr>
+        <tr><td class="c"><code>H10</code></td><td>GNSS 信号丢失或欺骗</td><td>全飞行阶段</td><td>偏航、误入禁飞区</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H11</code></td><td>C2 数据链中断</td><td>超视距段</td><td>失去指挥，依赖自主返航</td><td class="c"><span class="sev maj">重要</span></td></tr>
+        <tr><td class="c"><code>H12</code></td><td>DAA 漏检或虚警</td><td>巡航</td><td>空中相撞 / 危险机动</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H13</code></td><td>阵风 / 风切变超出设计包线</td><td>起降</td><td>姿态失控、倾覆</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H14</code></td><td>低温或结冰导致电池性能衰减</td><td>巡航</td><td>推力不足、迫降</td><td class="c"><span class="sev maj">重要</span></td></tr>
+        <tr><td class="c"><code>H15</code></td><td>驾驶员空间定向障碍</td><td>悬停 / 夜间</td><td>误操纵、失控</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H16</code></td><td>地面/飞行模式混淆</td><td>模式转换</td><td>错误输入被当作有效指令</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H17</code></td><td>坠撞中乘员遭受致命伤害</td><td>全飞行阶段</td><td>死亡</td><td class="c"><span class="sev cat">灾难</span></td></tr>
+        <tr><td class="c"><code>H18</code></td><td>整机降落伞误开或开伞失效</td><td>全飞行阶段</td><td>姿态突变 / 无法减速</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H19</code></td><td>对接过程中夹伤地面人员</td><td>再对接</td><td>人员伤亡</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H20</code></td><td>充电连接拉弧或绝缘失效致触电</td><td>地面补能</td><td>人员伤亡、火灾</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H21</code></td><td>陆行体行驶中飞行体移位</td><td>陆行</td><td>结构损伤、交通事故</td><td class="c"><span class="sev maj">重要</span></td></tr>
+        <tr><td class="c"><code>H22</code></td><td>分离作业区人员车辆闯入</td><td>分离准备</td><td>旋翼击伤</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H23</code></td><td>维修差错（错装、漏检、超期使用）</td><td>全生命周期</td><td>潜伏失效在使用中暴露</td><td class="c"><span class="sev haz">危险</span></td></tr>
+        <tr><td class="c"><code>H24</code></td><td>软件升级或配置错误</td><td>全生命周期</td><td>功能异常、保护失效</td><td class="c"><span class="sev haz">危险</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    清单里有两处值得单独说。第一，H05、H06、H09、H08 都是<strong>一阶危险</strong>——单个事件就足以直达灾难性后果，
+    这类危险没有"概率可以摊薄"的空间，只能靠"不可能发生"或"多层级独立阻断"来论证。
+    第二，H19、H20、H22 三项全部发生在地面作业，而地面作业通常不在飞行安全统计口径内；
+    若沿用"飞行小时"做分母，这三项会被系统性低估（呼应 §3.1 的暴露时间问题）。
+  </p>
+
+  <h3><span class="h3n">4.2</span>功能危险评估（FHA）</h3>
+
+  <p>
+    FHA 把"危险"翻译成"功能失效"，并给出严重度与目标概率。下表覆盖表 2-1 中的关键功能，共 15 项。
+    最后一列的 DAL 直接决定了该功能对应的软硬件需要做到什么程度——这是整份报告里<strong>最花钱的一张表</strong>。
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 4-2　功能危险评估（FHA，15 项）</caption>
+      <thead>
+        <tr><th style="width:7%" class="c">编号</th><th style="width:8%" class="c">功能</th><th style="width:26%">失效模式</th><th style="width:12%">阶段</th><th style="width:23%">效应</th><th class="c">严重度</th><th class="c">目标/h</th><th class="c">DAL</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c"><code>FA-01</code></td><td class="c">F1</td><td>单套旋翼推力丧失</td><td>全阶段</td><td>力矩不平衡，可配平</td><td class="c"><span class="sev haz">危险</span></td><td class="c">10⁻⁷</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td class="c"><code>FA-02</code></td><td class="c">F1</td><td>多套旋翼同时丧失推力</td><td>悬停/爬升</td><td>不可控滚转与下坠</td><td class="c"><span class="sev cat">灾难</span></td><td class="c">10⁻⁹</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td class="c"><code>FA-03</code></td><td class="c">F2</td><td>飞控输出错误姿态指令</td><td>全阶段</td><td>失控，超出包线</td><td class="c"><span class="sev cat">灾难</span></td><td class="c">10⁻⁹</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td class="c"><code>FA-04</code></td><td class="c">F2</td><td>作动/转速控制卡阻</td><td>全阶段</td><td>不可控滚转</td><td class="c"><span class="sev cat">灾难</span></td><td class="c">10⁻⁹</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td class="c"><code>FA-05</code></td><td class="c">F3</td><td>飞行段电能完全丧失</td><td>全阶段</td><td>全部推力丧失</td><td class="c"><span class="sev cat">灾难</span></td><td class="c">10⁻⁹</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td class="c"><code>FA-06</code></td><td class="c">F3</td><td>电压跌落 / BMS 误切断</td><td>爬升/巡航</td><td>推力衰减，迫降</td><td class="c"><span class="sev haz">危险</span></td><td class="c">10⁻⁷</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td class="c"><code>FA-07</code></td><td class="c">F5</td><td>锁止机构在行驶中失效</td><td>陆行</td><td>飞行体移位，结构受损</td><td class="c"><span class="sev maj">重要</span></td><td class="c">10⁻⁵</td><td class="c"><span class="dal">C</span></td></tr>
+        <tr><td class="c"><code>FA-08</code></td><td class="c">F5</td><td>锁位传感误报"已锁紧"</td><td>起飞前</td><td>未锁紧起飞</td><td class="c"><span class="sev cat">灾难</span></td><td class="c">10⁻⁹</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td class="c"><code>FA-09</code></td><td class="c">F6</td><td>非指令分离</td><td>悬停/低空</td><td>结构干涉、解体</td><td class="c"><span class="sev cat">灾难</span></td><td class="c">10⁻⁹</td><td class="c"><span class="dal">A</span></td></tr>
+        <tr><td class="c"><code>FA-10</code></td><td class="c">F6</td><td>分离卡滞（该分离未分离）</td><td>分离准备</td><td>任务中断、地面损伤</td><td class="c"><span class="sev maj">重要</span></td><td class="c">10⁻⁵</td><td class="c"><span class="dal">C</span></td></tr>
+        <tr><td class="c"><code>FA-11</code></td><td class="c">F7</td><td>关键状态显示错误或缺失</td><td>全阶段</td><td>驾驶员误决策</td><td class="c"><span class="sev haz">危险</span></td><td class="c">10⁻⁷</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td class="c"><code>FA-12</code></td><td class="c">F8</td><td>位置/姿态基准丢失</td><td>巡航</td><td>偏航出界、误入禁飞区</td><td class="c"><span class="sev maj">重要</span></td><td class="c">10⁻⁵</td><td class="c"><span class="dal">C</span></td></tr>
+        <tr><td class="c"><code>FA-13</code></td><td class="c">F9</td><td>DAA 漏检冲突目标</td><td>巡航</td><td>空中相撞</td><td class="c"><span class="sev haz">危险</span></td><td class="c">10⁻⁷</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td class="c"><code>FA-14</code></td><td class="c">F11</td><td>应急回收装置失效</td><td>全阶段</td><td>无法终止下坠</td><td class="c"><span class="sev haz">危险</span></td><td class="c">10⁻⁷</td><td class="c"><span class="dal">B</span></td></tr>
+        <tr><td class="c"><code>FA-15</code></td><td class="c">F12</td><td>乘员约束/吸能结构失效</td><td>坠撞</td><td>乘员致命伤</td><td class="c"><span class="sev cat">灾难</span></td><td class="c">10⁻⁹</td><td class="c"><span class="dal">A</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-bottom:6px"><b>严重度分布</b>：7 项灾难性、5 项危险、3 项重要。</p>
+  <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin:0 0 8px;border:1px solid #e2e9f0">
+    <div style="width:46.7%;background:#a81c2d"></div>
+    <div style="width:33.3%;background:#c25b12"></div>
+    <div style="width:20%;background:#b8860b"></div>
+  </div>
+  <p style="font-size:12.5px;color:#6b7f92;margin-bottom:26px">
+    灾难性 7（46.7%）· 危险 5（33.3%）· 重要 3（20%）
+  </p>
+
+  <div class="note key">
+    <span class="tag">FHA 的关键发现</span>
+    <p style="margin:0">
+      15 项中有 <strong>5 项直接与"界面/状态"相关</strong>（FA-07、FA-08、FA-09、FA-10、FA-11），占三分之一。
+      如果这是一个纯飞行器，这个比例通常不到十分之一。这说明本产品的危险结构被"界面"显著改变了——
+      安全投入的重心也应相应地从"提高部件可靠性"转向"<strong>让界面状态不可欺骗、不可误读</strong>"。
+    </p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>风险分析</h2></div>
+
+  <p>
+    危险被识别出来只是开始，真正的问题是：<strong>它们为什么会发生、以什么组合发生、在什么控制上下文下发生</strong>。
+    本节用三条互补的路径回答：故障树（FTA）问"怎么组合"，失效模式分析（FMEA）问"哪个件最危险"，
+    系统理论过程分析（STPA）问"控制行为在什么情境下变得不安全"。三条路径的结论最后在 §5.5 汇合。
+  </p>
+
+  <h3><span class="h3n">5.1</span>故障树分析：以"空中失控坠地"为顶事件</h3>
+
+  <p>
+    顶事件选取最严重的后果——飞行体在空中失去控制并坠地。往下展开为三条并列路径：推力丧失、控制丧失、界面失效。
+    其中"三套旋翼同时失效"用与门表示（需三套同时失效才成立），"飞控共因 + 表决漏检"也用与门表示，
+    这两处与门正是冗余设计的意义所在。
+  </p>
+
+  <div class="fig">
+    <svg viewBox="0 0 760 300" role="img" aria-label="空中失控坠地故障树">
+      <defs>
+        <marker id="ft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#7d8fa1"/>
+        </marker>
+      </defs>
+
+      <!-- top event -->
+      <rect x="270" y="10" width="222" height="44" rx="7" fill="#7f1626"/>
+      <text x="381" y="30" font-size="10.5" fill="#ffd9de" text-anchor="middle" font-family="sans-serif">顶事件 T</text>
+      <text x="381" y="45" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="sans-serif">飞行体空中失控坠地</text>
+
+      <path d="M381 54 V78" stroke="#7d8fa1" stroke-width="1.4"/>
+      <path d="M140 78 H620" stroke="#7d8fa1" stroke-width="1.4"/>
+      <path d="M140 78 V88 M381 78 V88 M620 78 V88" stroke="#7d8fa1" stroke-width="1.4"/>
+
+      <!-- OR gates -->
+      <g>
+        <rect x="124" y="88" width="32" height="19" rx="9.5" fill="#072236"/><text x="140" y="101" font-size="8.5" fill="#fff" text-anchor="middle" font-family="monospace">OR</text>
+        <rect x="365" y="88" width="32" height="19" rx="9.5" fill="#072236"/><text x="381" y="101" font-size="8.5" fill="#fff" text-anchor="middle" font-family="monospace">OR</text>
+        <rect x="604" y="88" width="32" height="19" rx="9.5" fill="#072236"/><text x="620" y="101" font-size="8.5" fill="#fff" text-anchor="middle" font-family="monospace">OR</text>
+      </g>
+      <path d="M140 107 V118 M381 107 V118 M620 107 V118" stroke="#7d8fa1" stroke-width="1.4"/>
+
+      <!-- intermediate -->
+      <rect x="40" y="118" width="200" height="42" rx="6" fill="#eef4f9" stroke="#9dbedd"/>
+      <text x="140" y="144" font-size="10.5" fill="#0b1a26" text-anchor="middle" font-weight="600" font-family="sans-serif">G1　推力能力丧失</text>
+      <rect x="280" y="118" width="202" height="42" rx="6" fill="#eef4f9" stroke="#9dbedd"/>
+      <text x="381" y="144" font-size="10.5" fill="#0b1a26" text-anchor="middle" font-weight="600" font-family="sans-serif">G2　姿态控制能力丧失</text>
+      <rect x="520" y="118" width="200" height="42" rx="6" fill="#eef4f9" stroke="#9dbedd"/>
+      <text x="620" y="144" font-size="10.5" fill="#0b1a26" text-anchor="middle" font-weight="600" font-family="sans-serif">G3　界面约束失效</text>
+
+      <!-- G1 spine -->
+      <path d="M140 160 V264" stroke="#7d8fa1" stroke-width="1.4"/>
+      <g>
+        <circle cx="140" cy="186" r="3.2" fill="#a81c2d"/><text x="150" y="190" font-size="9.5" fill="#33475b" font-family="sans-serif">E1　高压母线失效</text>
+        <circle cx="140" cy="220" r="3.2" fill="#a81c2d"/><text x="150" y="224" font-size="9.5" fill="#33475b" font-family="sans-serif">E2　电池热失控</text>
+        <rect x="126" y="240" width="28" height="14" rx="4" fill="#fdf7f0" stroke="#d1641f"/>
+        <text x="140" y="250" font-size="7.5" fill="#a8480a" text-anchor="middle" font-family="monospace">AND</text>
+        <circle cx="140" cy="264" r="3.2" fill="#c25b12"/><text x="150" y="268" font-size="9.5" fill="#33475b" font-family="sans-serif">E3　三套旋翼同时失效</text>
+      </g>
+
+      <!-- G2 -->
+      <path d="M381 160 V172" stroke="#7d8fa1" stroke-width="1.4"/>
+      <rect x="365" y="172" width="32" height="19" rx="9.5" fill="#072236"/>
+      <text x="381" y="185" font-size="8" fill="#fff" text-anchor="middle" font-family="monospace">AND</text>
+      <path d="M381 191 V206 H330 V220 M381 206 H430 V220" stroke="#7d8fa1" stroke-width="1.4" fill="none"/>
+      <g>
+        <circle cx="330" cy="220" r="3.2" fill="#c25b12"/><text x="338" y="224" font-size="9.5" fill="#33475b" font-family="sans-serif">E4 飞控共因</text>
+        <circle cx="430" cy="220" r="3.2" fill="#c25b12"/><text x="438" y="224" font-size="9.5" fill="#33475b" font-family="sans-serif">E5 表决漏检</text>
+      </g>
+
+      <!-- G3 -->
+      <path d="M620 160 V186" stroke="#7d8fa1" stroke-width="1.4"/>
+      <circle cx="620" cy="186" r="3.2" fill="#a81c2d"/>
+      <text x="630" y="190" font-size="9.5" fill="#33475b" font-family="sans-serif">E6　空中非指令分离</text>
+
+      <!-- legend -->
+      <g font-size="8.5" fill="#6b7f92" font-family="sans-serif">
+        <circle cx="46" cy="286" r="3" fill="#a81c2d"/><text x="54" y="289">一阶割集（单点即致灾）</text>
+        <circle cx="196" cy="286" r="3" fill="#c25b12"/><text x="204" y="289">多阶割集（冗余生效）</text>
+      </g>
+    </svg>
+    <div class="figcap">
+      <b>图 5-1</b>　"空中失控坠地"故障树与最小割集。展开 6 个底事件，归并为 <b>5 组最小割集</b>：<br>
+      {E1}、{E2}、{E6} 为一阶；{E4, E5} 为二阶；{E3} 为三阶。
+    </div>
+  </div>
+
+  <div class="note risk">
+    <span class="tag">关键结论：3 个一阶割集</span>
+    <p style="margin:0">
+      5 组割集中有 3 组是<strong>一阶</strong>的——高压母线、电池热失控、空中误分离，任一发生即直达灾难性后果。
+      这意味着：<strong>冗余设计在这三条路径上完全不生效</strong>。对一阶割集，唯一可接受的处理是
+      "证明其不可能"（如物理隔离、互锁）或"再串一层独立阻断"（如双母线 + 独立应急能源），
+      而不能靠"提高可靠性把概率降到 10⁻⁹"——对一阶割集做概率论证，本质上是把安全性寄托在元器件质量上。
+    </p>
+  </div>
+
+  <p>
+    顺带一个方法论提醒：故障树是静态的。它把"空中误分离"当作一个底事件，但真正的问题不在于"会不会分离"，
+    而在于<strong>"谁在什么状态下允许了分离"</strong>。这已经超出故障树能表达的范围，必须交给 STPA（§5.3）。
+  </p>
+
+  <h3><span class="h3n">5.2</span>失效模式与影响分析（FMEA）</h3>
+
+  <p>
+    选取 10 项关键件/关键件组做定量排序。严重度 S、发生度 O、探测度 D 均按 1–10 打分，RPN = S×O×D。
+    分数不是重点，<strong>排序才是</strong>——它告诉我们钱该先花在哪儿。
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 5-1　关键件 FMEA（按 RPN 降序）</caption>
+      <thead>
+        <tr><th style="width:6%" class="c">#</th><th style="width:15%">部件</th><th style="width:20%">失效模式</th><th style="width:18%">局部影响</th><th class="c">S</th><th class="c">O</th><th class="c">D</th><th class="c">RPN</th><th>建议措施</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c">1</td><td><b>锁位传感器</b></td><td>误报"已锁紧"</td><td>未锁紧起飞</td><td class="c">10</td><td class="c">3</td><td class="c">6</td><td class="c"><b>180</b></td><td>双传感器异构（微动+接近），与机械指示互证</td></tr>
+        <tr><td class="c">2</td><td><b>整机降落伞</b></td><td>开伞失效/伞绳缠绕</td><td>无法终止下坠</td><td class="c">10</td><td class="c">2</td><td class="c">8</td><td class="c"><b>160</b></td><td>双伞冗余、定期弹射试验、包线限制告警</td></tr>
+        <tr><td class="c">3</td><td><b>动力电池包</b></td><td>内短致热失控</td><td>起火、推力丧失</td><td class="c">10</td><td class="c">2</td><td class="c">7</td><td class="c"><b>140</b></td><td>电芯筛选、模组间热隔离、定向泄压</td></tr>
+        <tr><td class="c">4</td><td><b>电调（ESC）</b></td><td>功率管击穿短路</td><td>单路推力丧失</td><td class="c">8</td><td class="c">3</td><td class="c">5</td><td class="c"><b>120</b></td><td>通道熔断隔离、双绕组电机、温度监测</td></tr>
+        <tr><td class="c">5</td><td><b>飞控计算机</b></td><td>存储位翻转</td><td>错误指令输出</td><td class="c">10</td><td class="c">2</td><td class="c">6</td><td class="c"><b>120</b></td><td>三余度表决、EDAC、异构软件基线</td></tr>
+        <tr><td class="c">6</td><td><b>C2 数据链</b></td><td>干扰导致中断</td><td>失去指挥</td><td class="c">7</td><td class="c">4</td><td class="c">4</td><td class="c"><b>112</b></td><td>双频段、自主返航、链路质量预测告警</td></tr>
+        <tr><td class="c">7</td><td><b>高压母线</b></td><td>连接器松动过热</td><td>局部熔断/拉弧</td><td class="c">9</td><td class="c">2</td><td class="c">6</td><td class="c"><b>108</b></td><td>双母线、红外测温、力矩防松设计</td></tr>
+        <tr><td class="c">8</td><td><b>旋翼电机</b></td><td>轴承卡滞/绕组短路</td><td>单路推力丧失</td><td class="c">8</td><td class="c">3</td><td class="c">4</td><td class="c"><b>96</b></td><td>双绕组、振动监测、寿命件强制更换</td></tr>
+        <tr><td class="c">9</td><td><b>BMS</b></td><td>SOC 估计偏差</td><td>航程误判</td><td class="c">8</td><td class="c">4</td><td class="c">3</td><td class="c"><b>96</b></td><td>多算法融合、保守余量、末端电压兜底</td></tr>
+        <tr><td class="c">10</td><td><b>锁止作动器</b></td><td>卡滞</td><td>分离失败</td><td class="c">7</td><td class="c">3</td><td class="c">4</td><td class="c"><b>84</b></td><td>手动应急释放、作动力矩监测</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    榜首是<strong>锁位传感器误报</strong>，而不是通常被认为最危险的电池或电机。原因很朴素：它的失效方向是"报平安"。
+    一个会喊"已锁紧"的传感器，比一个会喊"未锁紧"的传感器危险得多——因为后者触发中止，前者触发起飞。
+    这是 FMEA 中"失效方向"（fail-direction）比"失效率"更值得关注的典型案例。
+  </p>
+
+  <h3><span class="h3n">5.3</span>STPA：控制行为在什么情境下不安全</h3>
+
+  <p>
+    STPA 的出发点与 FMEA/FTA 完全不同：它不问"哪个件坏了"，而问"<strong>哪个控制行为，在什么上下文里，会变得不安全</strong>"。
+    对本产品而言，控制结构有四个控制器，其中"对接机构控制器"拥有对起飞请求的否决权——这是全系统最特殊的一条控制关系。
+  </p>
+
+  <div class="fig">
+    <svg viewBox="0 0 760 350" role="img" aria-label="STPA 控制结构图">
+      <defs>
+        <marker id="s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1668dc"/></marker>
+        <marker id="s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c25b12"/></marker>
+        <marker id="s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a9bb0"/></marker>
+      </defs>
+
+      <!-- controllers -->
+      <rect x="40" y="26" width="150" height="46" rx="7" fill="#072236"/>
+      <text x="115" y="54" font-size="11" fill="#fff" text-anchor="middle" font-weight="600" font-family="sans-serif">驾驶员</text>
+
+      <rect x="290" y="26" width="152" height="46" rx="7" fill="#0e3550"/>
+      <text x="366" y="54" font-size="11" fill="#fff" text-anchor="middle" font-weight="600" font-family="sans-serif">飞控计算机</text>
+
+      <rect x="540" y="26" width="180" height="46" rx="7" fill="#7f1626"/>
+      <text x="630" y="46" font-size="10.5" fill="#ffd9de" text-anchor="middle" font-family="sans-serif">对接机构控制器</text>
+      <text x="630" y="61" font-size="9" fill="#f3b6bf" text-anchor="middle" font-family="sans-serif">（拥有起飞否决权）</text>
+
+      <rect x="290" y="124" width="152" height="44" rx="7" fill="#4a6272"/>
+      <text x="366" y="151" font-size="11" fill="#fff" text-anchor="middle" font-weight="600" font-family="sans-serif">地面调度</text>
+
+      <!-- processes -->
+      <rect x="168" y="252" width="184" height="50" rx="7" fill="#eef4f9" stroke="#9dbedd"/>
+      <text x="260" y="282" font-size="11" fill="#0b1a26" text-anchor="middle" font-weight="600" font-family="sans-serif">飞行体动力学</text>
+
+      <rect x="498" y="252" width="184" height="50" rx="7" fill="#fdf7f0" stroke="#d1641f"/>
+      <text x="590" y="282" font-size="11" fill="#a8480a" text-anchor="middle" font-weight="600" font-family="sans-serif">对接机构</text>
+
+      <!-- arrows -->
+      <path d="M190 49 H286" stroke="#1668dc" stroke-width="1.6" marker-end="url(#s1)"/>
+      <text x="238" y="42" font-size="8.5" fill="#0e4c9e" text-anchor="middle" font-family="sans-serif">操纵/模式指令</text>
+
+      <path d="M442 40 H536" stroke="#1668dc" stroke-width="1.6" marker-end="url(#s1)"/>
+      <text x="489" y="33" font-size="8.5" fill="#0e4c9e" text-anchor="middle" font-family="sans-serif">分离/对接请求</text>
+
+      <path d="M536 62 H446" stroke="#c25b12" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#s2)"/>
+      <text x="491" y="76" font-size="8.5" fill="#a8480a" text-anchor="middle" font-family="sans-serif">起飞否决</text>
+
+      <path d="M630 72 V248" stroke="#c25b12" stroke-width="1.6" marker-end="url(#s2)"/>
+      <text x="638" y="160" font-size="8.5" fill="#a8480a" font-family="sans-serif">锁止 / 释放指令</text>
+
+      <path d="M392 72 V228 H286 V248" stroke="#1668dc" stroke-width="1.6" fill="none" marker-end="url(#s1)"/>
+      <text x="300" y="222" font-size="8.5" fill="#0e4c9e" font-family="sans-serif">转速 / 姿态指令</text>
+
+      <path d="M350 122 V76" stroke="#8a9bb0" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#s3)"/>
+      <text x="343" y="104" font-size="8.5" fill="#61758a" text-anchor="end" font-family="sans-serif">航路/禁飞</text>
+
+      <path d="M200 250 V200 H60 V76" stroke="#8a9bb0" stroke-width="1.4" stroke-dasharray="3 3" fill="none" marker-end="url(#s3)"/>
+      <text x="66" y="192" font-size="8.5" fill="#61758a" font-family="sans-serif">状态 / 告警</text>
+
+      <text x="14" y="330" font-size="8.5" fill="#8a9bb0" font-family="sans-serif">实线＝控制指令　虚线＝反馈/外部输入　橙色＝安全关键约束</text>
+    </svg>
+    <div class="figcap">
+      <b>图 5-2</b>　STPA 控制结构。四个控制器中，对接控制器通过"起飞否决"对飞控形成跨层约束，<br>
+      却同时是唯一能解除结构连接的执行者——<strong>既是保险丝，又是点火器</strong>，这在控制结构上是一个高风险的角色合并。
+    </div>
+  </div>
+
+  <p>
+    基于该控制结构，按 STPA 的四类不安全控制行为（未提供、提供、过早/过晚/顺序错误、停止过早）逐条生成 UCA，
+    共 14 条。下表只保留会导致"危险及以上"后果的条目：
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 5-2　非安全控制行为（UCA，14 条）</caption>
+      <thead>
+        <tr><th style="width:8%" class="c">编号</th><th style="width:10%">控制器</th><th style="width:15%">控制行为</th><th style="width:15%">不安全类型</th><th style="width:32%">上下文</th><th>后果</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c"><code>UCA-01</code></td><td>驾驶员</td><td>请求分离</td><td>过早提供</td><td>未确认双锁位指示即请求分离</td><td><span class="sev cat">空中误分离</span></td></tr>
+        <tr><td class="c"><code>UCA-02</code></td><td>驾驶员</td><td>升降操纵</td><td>提供错误（过量）</td><td>近地面下沉时过量拉杆</td><td><span class="sev haz">触地/尾撞</span></td></tr>
+        <tr><td class="c"><code>UCA-03</code></td><td>驾驶员</td><td>切换飞行模式</td><td>顺序错误</td><td>未完成转换确认即切换</td><td><span class="sev haz">推力瞬态跌落</span></td></tr>
+        <tr><td class="c"><code>UCA-04</code></td><td>飞控</td><td>输出姿态指令</td><td>提供错误</td><td>单传感器漂移未被表决识别</td><td><span class="sev cat">不可控滚转</span></td></tr>
+        <tr><td class="c"><code>UCA-05</code></td><td>飞控</td><td>执行包线保护</td><td>未提供</td><td>驾驶员持续超控使保护被抑制</td><td><span class="sev haz">超出包线</span></td></tr>
+        <tr><td class="c"><code>UCA-06</code></td><td>飞控</td><td>控制律重构</td><td>过晚</td><td>失效重构延迟超过姿态发散时间</td><td><span class="sev cat">姿态发散</span></td></tr>
+        <tr><td class="c"><code>UCA-07</code></td><td>对接控制器</td><td>允许起飞</td><td>提供（本应禁止）</td><td>锁位传感误报已锁紧</td><td><span class="sev cat">未锁紧起飞</span></td></tr>
+        <tr><td class="c"><code>UCA-08</code></td><td>对接控制器</td><td>释放锁止</td><td>未提供（该释放未释放）</td><td>地面紧急撤离时锁扣卡死</td><td><span class="sev haz">二次事故</span></td></tr>
+        <tr><td class="c"><code>UCA-09</code></td><td>对接控制器</td><td>发出分离指令</td><td>提供错误</td><td>未确认飞行体已离地即分离</td><td><span class="sev cat">结构干涉</span></td></tr>
+        <tr><td class="c"><code>UCA-10</code></td><td>地面调度</td><td>下发返航</td><td>过早</td><td>刚起飞即因空域冲突返航</td><td><span class="sev haz">能量不足迫降</span></td></tr>
+        <tr><td class="c"><code>UCA-11</code></td><td>地面调度</td><td>下发禁飞告警</td><td>未提供</td><td>空域冲突未及时通知</td><td><span class="sev haz">空中相撞</span></td></tr>
+        <tr><td class="c"><code>UCA-12</code></td><td>BMS</td><td>切断放电</td><td>过早</td><td>瞬态大电流误判为故障</td><td><span class="sev haz">推力丧失</span></td></tr>
+        <tr><td class="c"><code>UCA-13</code></td><td>驾驶员</td><td>手动超控</td><td>停止过早</td><td>松开操纵致姿态漂移</td><td><span class="sev haz">硬着陆</span></td></tr>
+        <tr><td class="c"><code>UCA-14</code></td><td>维修人员</td><td>签署放行</td><td>提供（本不应放行）</td><td>漏检或超期件未更换</td><td><span class="sev haz">潜伏失效</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note key">
+    <span class="tag">STPA 独有的发现</span>
+    <p style="margin:0">
+      UCA-07 与 UCA-09 是 FTA 与 FMEA <strong>都无法产出</strong>的条目：它们不是"某个件坏了"，而是"控制行为在错误上下文下被正确执行了"。
+      对接控制器忠实地执行了"允许起飞"，问题出在它依据的上下文（锁位信号）是假的。
+      这类风险只能通过<strong>上下文完整性与交叉验证</strong>来消除，不能靠部件可靠性。
+    </p>
+  </div>
+
+  <h3><span class="h3n">5.4</span>共因失效与区域安全分析（CCA / ZSA）</h3>
+
+  <p>
+    冗余能不能救命，取决于"两个通道是否真的独立"。凡是共享的东西，都是共因的入口。逐项排查如下：
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 5-3　共因失效路径排查</caption>
+      <thead>
+        <tr><th style="width:17%">共享资源</th><th style="width:30%">共因路径</th><th style="width:24%">后果</th><th>缓解要求</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>高压直流母线</b></td><td>单母线为全部 6 路电调供电</td><td>母线故障 → 全部推力丧失</td><td>双母线分区供电，交叉冗余，熔断隔离</td></tr>
+        <tr><td><b>冷却回路</b></td><td>电池与电调共用冷却液路</td><td>泄漏 → 双侧同时过热降额</td><td>独立回路或双泵并联 + 泄漏检测</td></tr>
+        <tr><td><b>飞控软件基线</b></td><td>三余度共用同一份源代码与编译器</td><td>共性缺陷在三票中同时出现</td><td>异构软件/异构编译，或形式化验证 + 严格 DO-178C A</td></tr>
+        <tr><td><b>电芯批次</b></td><td>同批次制造缺陷在同一包内集中</td><td>多点同时热失控</td><td>批次分散采购、出厂筛选、模组间热隔离</td></tr>
+        <tr><td><b>时钟/同步源</b></td><td>三机共用同一时钟参考</td><td>同步失效导致表决失效</td><td>独立晶振 + 拜占庭式表决</td></tr>
+        <tr><td><b>区域布置</b></td><td>电池包与对接接口同处机腹</td><td>单点起火同时切断结构连接与能源</td><td>ZSA 分区，设置防火隔板与独立排焰通道</td></tr>
+        <tr><td><b>28V 低压电源</b></td><td>飞控与传感共用一个变换器</td><td>单点失效导致"看不见也控不住"</td><td>双变换器 + 独立蓄电池</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    七条路径中，<strong>飞控软件基线</strong>与<strong>区域布置</strong>最容易被低估。
+    前者因为"三余度"听起来足够安全，实践中却常常三份代码同源；后者因为布置图在早期就被总体方案锁死，等到安全性评估介入时已经改不动。
+    建议把 ZSA 提前到概念设计阶段，与总体布置同步迭代，而不是留到详细设计后补做。
+  </p>
+
+  <h3><span class="h3n">5.5</span>三条路径的交叉结论</h3>
+
+  <p>
+    把 FTA、FMEA、STPA 的结果叠在一起看，会发现它们指向同一处：
+  </p>
+
+  <ul>
+    <li><b>FTA 说</b>：5 组割集里有 3 组是一阶，冗余在母线、电池、误分离三条路上不生效。</li>
+    <li><b>FMEA 说</b>：RPN 最高的是"锁位传感器误报"，失效方向比失效率更致命。</li>
+    <li><b>STPA 说</b>：最危险的 UCA 是"对接控制器在错误上下文下允许起飞"，属于控制逻辑而非部件故障。</li>
+  </ul>
+
+  <p>
+    三条路径的交点只有一个词：<strong>状态的真实性</strong>。母线是否真的独立、锁位是否真的锁上、电池是否真的健康——
+    系统对自身状态的认知一旦失真，所有冗余都会在同一时刻失效。这直接导出下一章的设计主张：
+    <em>把"状态可信"当作一级安全功能来设计，而不是当作传感器精度问题来处理</em>。
+  </p>
+</section>
+
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>关键技术深度剖析</h2></div>
+
+  <p>
+    前五章建立了框架与证据，本章进入具体技术。七个专题按"<strong>空中—地面—界面—人—环境—网络—生存</strong>"排列，
+    每个专题回答四个问题：失效机理是什么、危险在哪、现有措施够不够、残余风险怎么处理。
+  </p>
+
+  <h3><span class="h3n">6.1</span>分布式电推进与旋翼冗余</h3>
+
+  <p>
+    六旋翼的价值不在"六个电机"，而在<strong>推力分配的冗余自由度</strong>。四旋翼是"恰好欠定"的（4 个旋翼控制 4 个自由度，无余量），
+    六旋翼多出 2 个自由度，可以在一路失效后重新分配推力。但这个余量有明确边界：
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 6-1　失效组合与可控性判断（六旋翼构型，工程判断 ★）</caption>
+      <thead><tr><th style="width:22%">失效情形</th><th style="width:16%" class="c">剩余升力</th><th style="width:20%" class="c">可控性</th><th>处置与限制</th></tr></thead>
+      <tbody>
+        <tr><td>单路失效（任意）</td><td class="c">≈ 83%</td><td class="c"><span class="sev min">可控</span></td><td>降额配平，牺牲部分偏航权限，建议立即返场</td></tr>
+        <tr><td>两路失效（对侧）</td><td class="c">≈ 67%</td><td class="c"><span class="sev min">可控</span></td><td>力矩基本平衡，重心需精确，禁止大机动</td></tr>
+        <tr><td>两路失效（相邻）</td><td class="c">≈ 67%</td><td class="c"><span class="sev maj">临界</span></td><td>剩余 4 路恰好欠定，姿态权限极低，仅能维持短时下降</td></tr>
+        <tr><td>三路失效</td><td class="c">≈ 50%</td><td class="c"><span class="sev cat">不可控</span></td><td>进入不可控状态，触发整机回收或迫降程序</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    这里有一个工程上常被忽视的点：<strong>推力余量不等于姿态余量</strong>。单路失效后剩余升力还有 83%，看起来宽裕，
+    但配平所需的滚转/俯仰力矩可能已经接近饱和；一旦遇到阵风，剩余权限会瞬间耗尽。
+    因此失效后的"可控"必须与<strong>风限、载重、高度</strong>三个条件绑定发布，而不是笼统地宣称"单发失效可控"。
+  </p>
+
+  <div class="note warn">
+    <span class="tag">残余风险</span>
+    <p style="margin:0">
+      电机—电调—桨叶是<strong>串联</strong>关系，任一环失效即整路失效，串联可靠度相乘后显著低于单件可靠度。
+      建议对每路做"最短寿命件"管理，并对电调增加<strong>短路主动切断</strong>（避免单路短路拖垮母线）。
+    </p>
+  </div>
+
+  <h3><span class="h3n">6.2</span>动力电池与热失控</h3>
+
+  <p>
+    eVTOL 的电池与电动汽车电池是两种东西：起飞和爬升阶段需要 <strong>5–8C 的持续放电倍率</strong>，是乘用车的数倍；
+    同时要求极高的能量密度以换取航程。高倍率 + 高密度 + 载人，三者叠加使热失控成为本产品最不可接受的单点风险。
+  </p>
+
+  <p>热失控的防护是三层递进，任何一层单独都不够：</p>
+
+  <ol class="steps">
+    <li><b>电芯层 · 不触发</b>　电芯筛选（自放电、内阻一致性）、出厂 CT 检测、避免过充过放、控制充电温度窗口。</li>
+    <li><b>模组层 · 不蔓延</b>　模组间热隔离（气凝胶/云母板）、定向泄压通道（向机外而非向座舱）、熔断与断连设计。DO-311A 的核心判据是"单芯触发热失控后不向相邻模组蔓延"。</li>
+    <li><b>整包层 · 可撤离</b>　烟感/压差/温度多参量融合告警，向乘员提供不少于 5 min 的撤离或迫降时间；坠撞后设置<strong>静置观察期</strong>，防止延迟热失控。</li>
+  </ol>
+
+  <p>
+    第三层是最容易被漏掉的：<strong>坠撞后的延迟热失控</strong>。电池在撞击后可能 10–30 分钟才起火，
+    此时乘员已撤离、救援人员正在靠近，反而造成二次伤害。这一点在电动汽车标准中已有明确要求，
+    航空侧则需在运行手册中写成硬性程序（见 §8.5）。
+  </p>
+
+  <div class="note risk">
+    <span class="tag">残余风险与建议</span>
+    <p style="margin:0">
+      SOC 估计误差会直接转化为"航程误判"。建议采用<strong>双口径</strong>：显示用乐观估计，放行判断用保守估计（末端电压兜底 + 15% 不可用余量），
+      并在低电量时强制降低最大功率，而不是仅告警。
+    </p>
+  </div>
+
+  <h3><span class="h3n">6.3</span>双模态对接与分离机构</h3>
+
+  <p>
+    这是全系统最独特、也最缺乏现成标准覆盖的部分。它要在<strong>毫米级对准</strong>下完成机械锁止、高压电气连通、数据握手三件事，
+    同时保证"不该分离时绝不分离"。失效模式可以归为三类，每类的处置逻辑完全不同：
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 6-2　对接界面的三类失效与处置逻辑</caption>
+      <thead><tr><th style="width:18%">失效类型</th><th style="width:26%">典型场景</th><th style="width:24%">后果</th><th>处置逻辑</th></tr></thead>
+      <tbody>
+        <tr><td><b>假锁紧</b></td><td>锁扣未到位但传感器闭合</td><td>未锁紧起飞 → 脱落</td><td>异构双传感 + 机械指示窗 + 力矩特征识别，三重与门才允许起飞</td></tr>
+        <tr><td><b>误分离</b></td><td>飞行中锁扣意外释放</td><td>结构干涉、解体</td><td>分离指令需"飞行体已离地 + 双锁位确认 + 驾驶员二次确认"三条件</td></tr>
+        <tr><td><b>卡滞</b></td><td>锁扣锈蚀/异物/变形</td><td>任务中断，地面损伤</td><td>独立应急能源 + 手动机械释放 + 定期作动力矩测试</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    设计上有一条原则值得强调：<strong>把"允许起飞"做成三个独立条件的同时满足，而不是任一条件的判断</strong>。
+    假锁紧之所以危险，正是因为它只需要骗过一个传感器；如果起飞许可需要"传感器 A + 传感器 B + 机械指示"三者同时成立，
+    那么单点欺骗就失效了。这与 §5.1 中"一阶割集必须消除"的结论是同一件事的两种表述。
+  </p>
+
+  <p>
+    另一个常被忽略的风险是<strong>地面人员夹伤</strong>。对接过程中机构运动范围与人员活动区重叠，
+    而这类作业通常由 1–2 人在车旁完成，缺乏工业机器人那样的安全围栏。建议引入"对接模式人员禁入区"的物理与逻辑双重约束（声光警示 + 机构运动联锁）。
+  </p>
+
+  <h3><span class="h3n">6.4</span>模式转换与人机共驾</h3>
+
+  <p>
+    本产品有三类模式：<strong>地面模式</strong>（陆行体行驶）、<strong>转换模式</strong>（分离/对接、旋翼启动）、<strong>飞行模式</strong>。
+    模式混淆的危险在于：同一个操纵杆在不同模式下含义不同，而人的情境意识在高压下并不可靠。
+  </p>
+
+  <p>
+    更微妙的是"自动化惊讶"（automation surprise）：系统按设计执行了保护动作（例如自动降低功率、自动返航），
+    但驾驶员不理解为什么，于是试图超控；超控又被包线保护抑制，形成"人机对抗"，最终双方都没能完成安全动作。
+    这不是设计缺陷，而是<strong>权限设计缺陷</strong>。
+  </p>
+
+  <div class="cards c4">
+    <div class="card"><span class="k">措施一</span><h4>三态显式化</h4><p>模式状态用颜色 + 文字 + 语音三重呈现，且转换过程不可"跳变"，必须经过确认态。</p></div>
+    <div class="card"><span class="k">措施二</span><h4>包线保护不可屏蔽</h4><p>保护可以被"申请豁免"，但不能被"持续抑制"；豁免需有时限并自动恢复。</p></div>
+    <div class="card"><span class="k">措施三</span><h4>权限单向降级</h4><p>驾驶员可随时把权限交给系统（一键悬停/返航），但系统不能单方面夺权，只能建议。</p></div>
+    <div class="card"><span class="k">措施四</span><h4>训练覆盖异常</h4><p>模拟机训练必须包含"保护被触发但原因不明"的场景，而不只是正常起降。</p></div>
+  </div>
+
+  <p>
+    这四条的共同点是：<strong>把"人"当作系统的一个部件来设计接口，而不是当作一个应该被培训好的操作者</strong>。
+    前者承认人会犯错并据此设计容错，后者把安全性寄托在人的表现上——历史证明后者从不牢靠。
+  </p>
+
+  <h3><span class="h3n">6.5</span>感知避障与低空运行</h3>
+
+  <p>
+    城市低空的 DAA 与高空完全不是一回事：目标小（无人机、鸟类）、背景杂（楼宇、广告牌）、GNSS 多径严重、
+    相对速度高而反应时间短。探测距离的需求可以用一个简单的关系估算：
+  </p>
+
+  <div class="note">
+    <span class="tag">需求估算</span>
+    <p style="margin:0">
+      设相对接近速度 50 m/s（两机各 25 m/s），要求 15 s 的决策与机动时间，
+      则最小稳定探测距离约为 <strong>750 m</strong>；考虑虚警过滤与确认延迟，实际应留 1.5 倍余量，即 <strong>≈1100 m</strong>。
+      这个数字直接决定了传感器选型（雷达 vs 视觉 vs 融合）与成本，也解释了为什么纯视觉方案在城市低空难以满足要求。
+    </p>
+  </div>
+
+  <p>
+    另一个现实约束是<strong>虚警率</strong>。城市环境中的鸟类、吊塔、飘浮物会造成大量误报；如果虚警率高到驾驶员开始忽略告警，
+    系统就退化成"狼来了"。因此 DAA 的设计目标不是"探测到一切"，而是"在可接受的虚警率下不漏掉真实冲突"，
+    这本质上是一个<strong>运行概念问题</strong>，而非单纯的算法问题。
+  </p>
+
+  <h3><span class="h3n">6.6</span>网络安全与 C2 链路</h3>
+
+  <p>
+    一架联网的载人飞行器，等于一台会飞的联网终端。威胁面包括：链路劫持（伪造指令）、GNSS 欺骗（伪造位置）、
+    地面站入侵（获得调度权限）、OTA 升级投毒（植入恶意固件）、以及供应链后门。DO-326A 要求把安全风险纳入适航流程，
+    但它的出发点仍是"安全影响适航"，对"隐私"和"运营数据"覆盖有限。
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 6-3　网络威胁与纵深防御</caption>
+      <thead><tr><th style="width:20%">威胁</th><th style="width:24%">攻击路径</th><th style="width:22%">潜在后果</th><th>防御层</th></tr></thead>
+      <tbody>
+        <tr><td>链路劫持</td><td>伪造地面站或中继</td><td>非指令操纵</td><td>双向认证、指令签名、序列号防重放</td></tr>
+        <tr><td>GNSS 欺骗</td><td>压制+伪造定位信号</td><td>偏航、误入禁飞区</td><td>INS/视觉/地磁多源融合 + 一致性检测</td></tr>
+        <tr><td>地面站入侵</td><td>弱口令/未打补丁</td><td>获得调度权</td><td>零信任接入、最小权限、操作审计</td></tr>
+        <tr><td>OTA 投毒</td><td>升级包篡改</td><td>植入恶意逻辑</td><td>代码签名、双分区回滚、独立校验</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    需要强调的是：<strong>网络安全措施的失效模式与功能安全不同</strong>。功能安全假设"故障是随机的"，网络安全必须假设"攻击是智能的、有针对性的"。
+    因此不能简单套用 FMEA 的"发生度"打分，而应采用威胁建模（STRIDE）+ 攻击树，并在运行阶段持续监控（DO-356A 的持续适航要求）。
+  </p>
+
+  <h3><span class="h3n">6.7</span>坠撞生存性与整机回收</h3>
+
+  <p>
+    无论前面做多少防护，都必须回答最后一个问题：<strong>如果真的掉下来，人能不能活</strong>。这一层是"兜底"，也是最不该省的一层。
+  </p>
+
+  <ul>
+    <li><b>结构吸能</b>：机腹与座椅下方设置压溃区，按 26 g 座椅工况与 9.1 m/s 垂直撞击速度设计（参考 CS-27/29 的座舱适坠性要求）。</li>
+    <li><b>约束系统</b>：四点式安全带 + 头颈保护，避免二次碰撞；座椅不得在撞击中脱离地板。</li>
+    <li><b>坠撞后防火</b>：电池仓与乘员舱之间设防火墙；坠撞后自动切断高压，防止触电与引燃。</li>
+    <li><b>整机降落伞</b>：可将整机下降速度降至约 6–8 m/s，但存在<strong>最低开伞高度</strong>限制——低空失效时来不及展开，反而可能因开伞冲击改变姿态。</li>
+  </ul>
+
+  <div class="note warn">
+    <span class="tag">设计权衡</span>
+    <p style="margin:0">
+      整机伞不是"万能兜底"。它的有效区间大致是"有足够高度 + 结构仍完整 + 姿态可控"三者同时满足，
+      而这三者在低空撞击、结构损伤、失控翻滚的场景下往往不成立。因此<strong>伞是补充手段，不能替代包线保护与结构适坠性</strong>，
+      更不能因为装了伞就降低对动力冗余的要求。
+    </p>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2>验证与确认</h2></div>
+
+  <p>
+    安全性不是"分析出来的"，是"验证出来的"。分析只能提出假设，验证才能把假设变成证据。
+    本节给出从需求到证据的闭环，以及每一类证据的获取方式。
+  </p>
+
+  <h3><span class="h3n">7.1</span>V 模型与验证矩阵</h3>
+
+  <p>
+    左侧下降是分解（需求 → 设计 → 实现），右侧上升是验证（单元 → 集成 → 系统 → 运行）。
+    对安全性而言，关键在于<strong>每一条安全目标都能在右侧找到对应的验证活动</strong>，否则它就是一句口号。
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 7-1　安全目标—验证活动矩阵（节选）</caption>
+      <thead><tr><th style="width:9%" class="c">目标</th><th style="width:26%">验证内容</th><th style="width:22%">方法</th><th style="width:20%">判据</th><th>阶段</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><code>SAO-1</code></td><td>单点/双点失效下保持可控</td><td>失效注入试飞 + 六自由度仿真</td><td>姿态偏差可恢复，无持续发散</td><td>系统级 / 试飞</td></tr>
+        <tr><td class="c"><code>SAO-2</code></td><td>互锁逻辑正确性</td><td>硬件在环（HIL）+ 故障树</td><td>任一锁位不成立即禁止起飞</td><td>集成 / 台架</td></tr>
+        <tr><td class="c"><code>SAO-3</code></td><td>热失控不蔓延</td><td>针刺 / 外短 / 过充触发试验</td><td>相邻模组温升 &lt; 阈值，无明火外泄</td><td>部件 / 整包</td></tr>
+        <tr><td class="c"><code>SAO-4</code></td><td>灾难级组合概率</td><td>FTA 定量 + CCA 修正</td><td>≤ 1×10⁻⁹ / 飞行小时</td><td>设计 / 评审</td></tr>
+        <tr><td class="c"><code>SAO-5</code></td><td>单故障叠加人为差错</td><td>人在环仿真 + 试飞员评估</td><td>有可恢复的操纵窗口</td><td>系统 / 人因</td></tr>
+        <tr><td class="c"><code>SAO-6</code></td><td>关键状态可观测</td><td>认知走查 + 告警逻辑评审</td><td>无歧义、无遗漏、可区分</td><td>设计 / 人因</td></tr>
+        <tr><td class="c"><code>SAO-7</code></td><td>抗网络攻击</td><td>威胁建模 + 渗透测试</td><td>无高危可利用路径</td><td>系统 / 安全</td></tr>
+        <tr><td class="c"><code>SAO-8</code></td><td>坠撞乘员保护</td><td>坠撞试验 + 仿真</td><td>损伤指标不超过可生存限值</td><td>结构 / 试验</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="h3n">7.2</span>试验体系</h3>
+
+  <p>六类试验由内向外逐层逼近真实，前一层不通过不进入下一层：</p>
+
+  <div class="cards">
+    <div class="card"><span class="k">L1</span><h4>部件台架</h4><p>电机/电调/电池/作动的极限与寿命试验，建立失效包线与失效率数据。</p></div>
+    <div class="card"><span class="k">L2</span><h4>铁鸟 / 系统台架</h4><p>飞控、作动、配电的闭环联试，可注入单点与多点故障。</p></div>
+    <div class="card"><span class="k">L3</span><h4>硬件在环（HIL）</h4><p>把飞控真件接入实时仿真，跑遍包线边界与故障组合。</p></div>
+    <div class="card"><span class="k">L4</span><h4>系留 / 悬停试验</h4><p>限制高度与自由度的渐进放飞，验证推力分配与失效重构。</p></div>
+    <div class="card"><span class="k">L5</span><h4>试飞（含失效注入）</h4><p>在安全高度与空域内主动注入可控故障，验证真实响应。</p></div>
+    <div class="card"><span class="k">L6</span><h4>坠撞与应急试验</h4><p>整机或舱段坠撞、伞系统弹射、应急撤离演练。</p></div>
+  </div>
+
+  <p>
+    对"对接界面"这类独有功能，还需要额外一层：<strong>全尺寸对接/分离循环试验</strong>，
+    在风、坡道、载荷偏移、单侧卡滞等条件下反复执行，统计成功率与异常模式。
+    这类试验没有现成标准可依，建议自建企业规范，并作为型号审定中的"专用条件"证据提交。
+  </p>
+
+  <h3><span class="h3n">7.3</span>符合性方法与软硬件保证</h3>
+
+  <p>
+    适航审查关注的是"你用什么方法证明了符合性"。常用的九类符合性方法（MOC 0–9）中，本产品的高风险项应尽量采用
+    <strong>MOC 4（试验）与 MOC 6（飞行试验）</strong>，而不是停留在 MOC 1（设计评审）或 MOC 2（分析）。
+    审查经验表明，凡是只靠分析支撑的安全性结论，在试飞阶段出问题的概率显著更高。
+  </p>
+
+  <p>
+    软件侧，DAL A 意味着 DO-178C 的 71 个目标中绝大多数必须满足，包括独立的验证与确认、结构覆盖分析（MC/DC）、
+    以及工具鉴定。一个常被忽视的成本项是<strong>工具鉴定</strong>：如果飞控代码生成、模型仿真、测试用例生成依赖未鉴定的工具，
+    那么这些工具的输出就不能作为符合性证据，必须用独立手段复核。这一项在项目早期不预算，后期会成为进度黑洞。
+  </p>
+</section>
+
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">08</span><h2>运行安全与持续适航</h2></div>
+
+  <p>
+    取证只是起点，不是终点。一架飞行器在 20 年寿命里的安全性，绝大部分由<strong>运行与维修</strong>决定，
+    而不是由设计决定。本节处理"交付之后"的那部分安全。
+  </p>
+
+  <h3><span class="h3n">8.1</span>运行限制与最低设备清单</h3>
+
+  <p>
+    运行限制是把设计假设"翻译"成飞行员可执行条款的地方。设计假设"单发失效可控"，运行限制就必须写明"在 XX 风速、XX 载重下"。
+    建议的核心限制项：
+  </p>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 8-1　建议的运行限制项</caption>
+      <thead><tr><th style="width:20%">限制项</th><th style="width:26%">建议值（待试飞确定 ★）</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>最大风速（起降）</td><td>≤ 8 m/s，阵风 ≤ 12 m/s</td><td>悬停姿态权限与地面作业安全</td></tr>
+        <tr><td>能见度 / 云底高</td><td>≥ 5 km / ≥ 300 m</td><td>目视避让与应急迫降场地识别</td></tr>
+        <tr><td>最低电池放行电量</td><td>≥ 35%（含备降余量）</td><td>覆盖返场 + 一次复飞 + 15% 不可用</td></tr>
+        <tr><td>分离作业区净空</td><td>半径 ≥ 30 m 无人员车辆</td><td>旋翼下洗与意外位移</td></tr>
+        <tr><td>昼间运行</td><td>初始仅限昼间目视</td><td>夜间避让与迫降难度显著上升</td></tr>
+        <tr><td>人口密度</td><td>避开高密度聚集区上空</td><td>地面第三方风险</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <strong>最低设备清单（MEL）</strong>则规定"哪些设备坏了还能飞"。对本产品，建议把以下三项列为"不可放行"（No-Go）：
+    双锁位指示、整机回收装置、DAA 告警。理由是它们都直接对应一阶割集或最后一道防线，任何"可以带故障飞行"的宽容都会侵蚀安全裕度。
+  </p>
+
+  <h3><span class="h3n">8.2</span>维修与持续适航</h3>
+
+  <p>
+    按 MSG-3 的思路，把维修任务分为"硬时限（HT）"、"视情（OC）"、"状况监控（CM）"三类。对本产品的特殊件：
+  </p>
+
+  <ul>
+    <li><b>电池</b>：视情 + 强制的容量/内阻趋势监控；循环次数与日历寿命双限；任何单体温差异常即隔离。</li>
+    <li><b>旋翼单元</b>：硬时限更换（含电机轴承、桨叶），不依赖"看起来还好"。</li>
+    <li><b>对接机构</b>：每次对接后做锁位与作动力矩的自动自检，周期性做全行程分解检查。</li>
+    <li><b>软件</b>：配置基线受控，任何加载需双人复核与版本校验（DO-178C 的配置管理要求延伸到运行阶段）。</li>
+  </ul>
+
+  <h3><span class="h3n">8.3</span>安全管理体系与绩效指标</h3>
+
+  <p>
+    SMS 的价值在于把"事后追责"变成"事前预警"。对本产品，建议设置四类安全绩效指标（SPI），并设定触发阈值：
+  </p>
+
+  <div class="cards c4">
+    <div class="card"><span class="k">SPI-1</span><h4>事件征候率</h4><p>每千架次的"近失/异常"报告数，上升即触发专项分析。</p></div>
+    <div class="card"><span class="k">SPI-2</span><h4>失效重构成功率</h4><p>试飞与运行中注入/发生的失效，被系统正确处理的比例。</p></div>
+    <div class="card"><span class="k">SPI-3</span><h4>对接一次成功率</h4><p>反映界面健康度与作业规范性，是最灵敏的早期指标。</p></div>
+    <div class="card"><span class="k">SPI-4</span><h4>维修差错率</h4><p>放行后 100 飞行小时内发现的维修相关缺陷数。</p></div>
+  </div>
+
+  <h3><span class="h3n">8.4</span>人员资质与训练</h3>
+
+  <p>
+    有人驾驶 eVTOL 的飞行员资质目前处于"直升机执照 + 型号改装"与"新建类别"之间的过渡状态。
+    对本产品，除常规执照外，必须增加三类训练：<strong>模式转换训练</strong>（含异常转换）、<strong>对接/分离地面作业训练</strong>（飞行员同时是地面指挥者）、
+    以及<strong>自动化失效训练</strong>（保护被触发但原因不明时怎么办）。
+  </p>
+
+  <p>
+    容易被忽略的是"地面指挥者"这个角色。分离作业时，飞行员在座舱内，视野受限，却要对地面人员安全负责。
+    这是一个<strong>角色冲突</strong>：他既是操作者又是监护人。建议引入独立的地面安全员（类似工业作业的"监护人"制度），
+    并在程序中明确"谁有权叫停"。
+  </p>
+
+  <h3><span class="h3n">8.5</span>应急响应</h3>
+
+  <p>
+    应急程序要回答的不是"怎么飞"，而是"什么时候放弃飞"。三个决策点必须事先量化：
+  </p>
+
+  <ol class="steps">
+    <li><b>继续 / 返航 / 迫降</b>　依据剩余电量、剩余航程、可用迫降场三者取交集，任一不满足即降级。</li>
+    <li><b>开伞 / 不开伞</b>　依据高度、姿态、结构完整性。低于最低开伞高度且姿态可控时，优选可控迫降而非开伞。</li>
+    <li><b>撤离 / 等待</b>　落地后若电池有热失控征兆，立即撤离并按"静置观察期"处置（建议 ≥ 30 min），禁止人员靠近。</li>
+  </ol>
+
+  <div class="note">
+    <span class="tag">运行建议</span>
+    <p style="margin:0">
+      把"坠撞后静置观察期"写进运行手册，并配发明显的警示标识与隔离带。这一条成本极低，
+      却能有效避免救援人员在二次起火中受伤——而这恰恰是电动车事故中最常见的二次伤害模式。
+    </p>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="sec-head"><span class="sec-num">09</span><h2>风险矩阵与缓解闭环</h2></div>
+
+  <p>
+    前面所有分析最终要落到一张能被管理者读懂、被执行者跟踪的表上。本节给出 5×5 风险矩阵、12 项风险登记，
+    以及剩余风险的接受准则。
+  </p>
+
+  <h3><span class="h3n">9.1</span>风险矩阵</h3>
+
+  <div class="tw" style="padding:18px 18px 12px">
+    <div class="matrix" role="img" aria-label="5x5 风险矩阵">
+      <div class="h"></div>
+      <div class="h">1<br>极不可能</div><div class="h">2<br>不太可能</div><div class="h">3<br>可能</div><div class="h">4<br>较可能</div><div class="h">5<br>频繁</div>
+
+      <div class="h">5<br>灾难性</div>
+      <div class="cell l2"><span class="pt hi">4</span></div>
+      <div class="cell l3"><span class="pt hi">2</span><span class="pt hi">3</span></div>
+      <div class="cell l4"><span class="pt hi">1</span></div>
+      <div class="cell l5"></div>
+      <div class="cell l5"></div>
+
+      <div class="h">4<br>危险</div>
+      <div class="cell l1"></div>
+      <div class="cell l2"><span class="pt">7</span></div>
+      <div class="cell l3"><span class="pt">5</span><span class="pt">6</span></div>
+      <div class="cell l4"><span class="pt">8</span></div>
+      <div class="cell l5"></div>
+
+      <div class="h">3<br>重要</div>
+      <div class="cell l1"></div>
+      <div class="cell l2"></div>
+      <div class="cell l3"><span class="pt">9</span><span class="pt">10</span></div>
+      <div class="cell l3"></div>
+      <div class="cell l4"></div>
+
+      <div class="h">2<br>次要</div>
+      <div class="cell l1"></div>
+      <div class="cell l1"></div>
+      <div class="cell l2"><span class="pt">12</span></div>
+      <div class="cell l2"><span class="pt">11</span></div>
+      <div class="cell l3"></div>
+
+      <div class="h">1<br>可忽略</div>
+      <div class="cell l1"></div>
+      <div class="cell l1"></div>
+      <div class="cell l1"></div>
+      <div class="cell l1"></div>
+      <div class="cell l2"></div>
+    </div>
+    <div class="matrix-legend">
+      <span><i style="background:#e8f5ef"></i>低（1–4）</span>
+      <span><i style="background:#f3f7e4"></i>较低（5–8）</span>
+      <span><i style="background:#fbf1d3"></i>中（9–12）</span>
+      <span><i style="background:#fbe2d3"></i>较高（13–16）</span>
+      <span><i style="background:#f7d3d7"></i>高（17–25）</span>
+    </div>
+    <p class="figcap" style="margin-top:12px;border-top:none;padding-top:0">
+      <b>图 9-1</b>　风险矩阵与 12 项风险落位。编号与表 9-1 对应；红色圆点为灾难性后果项（R01–R04）。
+    </p>
+  </div>
+
+  <p>
+    矩阵右上角是空的，这是设计合理性的一个旁证：所有灾难性风险都已被压到"不太可能"以下。
+    但 R01（锁位假报）落在<strong>"可能 × 灾难性"</strong>的格子里——在 12 项风险中位置最差，应作为第一优先级关闭。
+  </p>
+
+  <h3><span class="h3n">9.2</span>风险登记册</h3>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 9-1　风险登记册（12 项）</caption>
+      <thead>
+        <tr><th style="width:6%" class="c">编号</th><th style="width:22%">风险</th><th style="width:30%">缓解措施</th><th style="width:20%">关闭判据（验证）</th><th class="c">状态</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c"><code>R01</code></td><td>锁位假报导致未锁紧起飞</td><td>异构双传感 + 机械指示窗 + 力矩特征，三重与门</td><td>HIL 全故障注入零漏放</td><td class="c"><span class="sev cat">待关闭</span></td></tr>
+        <tr><td class="c"><code>R02</code></td><td>电池热失控蔓延</td><td>模组热隔离、定向泄压、多参量告警</td><td>DO-311A 触发试验通过</td><td class="c"><span class="sev haz">进行中</span></td></tr>
+        <tr><td class="c"><code>R03</code></td><td>空中误分离</td><td>三条件互锁 + 独立分离能源 + 二次确认</td><td>故障注入无非法分离</td><td class="c"><span class="sev cat">待关闭</span></td></tr>
+        <tr><td class="c"><code>R04</code></td><td>飞控共因失效</td><td>异构软件基线、独立时钟、配电隔离</td><td>独立评审 + 形式化验证报告</td><td class="c"><span class="sev cat">待关闭</span></td></tr>
+        <tr><td class="c"><code>R05</code></td><td>对接作业夹伤人员</td><td>禁入区 + 声光警示 + 机构运动联锁</td><td>现场演练 + 联锁验证</td><td class="c"><span class="sev haz">待关闭</span></td></tr>
+        <tr><td class="c"><code>R06</code></td><td>DAA 漏检冲突目标</td><td>雷达/视觉融合、虚警率约束设计</td><td>城市环境试飞统计</td><td class="c"><span class="sev haz">进行中</span></td></tr>
+        <tr><td class="c"><code>R07</code></td><td>C2 链路中断</td><td>双频段、自主返航、链路质量预测</td><td>干扰环境试验</td><td class="c"><span class="sev min">可接受</span></td></tr>
+        <tr><td class="c"><code>R08</code></td><td>单旋翼失效后可控性不足</td><td>降额配平 + 与风限/载重绑定的包线</td><td>失效注入试飞</td><td class="c"><span class="sev min">可接受</span></td></tr>
+        <tr><td class="c"><code>R09</code></td><td>导航基准丢失</td><td>INS/视觉/地磁多源融合与一致性检测</td><td>GNSS 欺骗试验</td><td class="c"><span class="sev min">可接受</span></td></tr>
+        <tr><td class="c"><code>R10</code></td><td>关键状态显示失效</td><td>冗余显示 + 语音播报 + 触觉提示</td><td>认知走查与模拟机评估</td><td class="c"><span class="sev min">可接受</span></td></tr>
+        <tr><td class="c"><code>R11</code></td><td>告警虚警率过高</td><td>阈值自适应、分级告警、抑制逻辑</td><td>长期运行数据统计</td><td class="c"><span class="sev maj">监控</span></td></tr>
+        <tr><td class="c"><code>R12</code></td><td>地面补能中断/拉弧</td><td>断点续充、带电插拔闭锁、绝缘监测</td><td>台架循环与绝缘试验</td><td class="c"><span class="sev min">可接受</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="h3n">9.3</span>剩余风险的接受准则</h3>
+
+  <p>
+    风险不可能归零，工程上只回答"是否可以接受"。建议采用三档准则，与 ALARP 原则一致：
+  </p>
+
+  <ul>
+    <li><b>不可接受区</b>（S=5 且 P≥3）：必须通过设计更改消除或降级，不接受"靠程序控制"作为唯一措施。</li>
+    <li><b>ALARP 区</b>（中间带）：必须证明"进一步降低风险的成本与收益不相称"，并留下书面论证。</li>
+    <li><b>可接受区</b>（低风险）：保持监控，纳入 SPI 统计。</li>
+  </ul>
+
+  <p>
+    按此准则，R01 是<strong>唯一落在不可接受区</strong>的风险（灾难性 × 可能），必须完成设计更改后才能通过评审；
+    R02–R06 处于 ALARP 区，需要补充论证或验证证据。这六项共同构成了<strong>取证前的关键路径</strong>。
+  </p>
+</section>
+
+<section id="s10">
+  <div class="sec-head"><span class="sec-num">10</span><h2>对标与差距分析</h2></div>
+
+  <p>
+    单独评价一个产品没有意义，必须放到同类中看。本节从六个安全能力维度与三款代表性机型对标，
+    并指出陆地航母相对的优势、短板，以及它所暴露出的标准空白。
+  </p>
+
+  <h3><span class="h3n">10.1</span>安全能力维度对标</h3>
+
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 10-1　安全能力对标（★ 为工程判断，非官方评级）</caption>
+      <thead><tr><th style="width:22%">维度</th><th style="width:26%">陆地航母</th><th style="width:26%">Joby S4</th><th>亿航 EH216-S</th></tr></thead>
+      <tbody>
+        <tr><td>动力冗余</td><td>强（六旋翼，单/双点可控）</td><td>强（六倾转旋翼）</td><td>强（多旋翼）</td></tr>
+        <tr><td>结构/构型冗余</td><td>中（依赖界面连接）</td><td>中（依赖倾转机构）</td><td>强（构型简单）</td></tr>
+        <tr><td>界面复杂度（越低越好）</td><td><b>高（分体对接）</b></td><td>低</td><td>低</td></tr>
+        <tr><td>人机接口成熟度</td><td>中（新交互范式）</td><td>强（沿用驾驶舱理念）</td><td>弱（无人驾驶，依赖调度）</td></tr>
+        <tr><td>取证进度</td><td>中（TC 审定推进中）</td><td>领先（TIA 阶段）</td><td>已取 TC/AC/PC</td></tr>
+        <tr><td>运行限制宽松度</td><td>严（双模态作业约束多）</td><td>中</td><td>严（需专用场地与调度）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    这张表最有信息量的一行是"界面复杂度"。陆地航母在动力与结构上并不落后，唯独在界面这一项上明显更复杂。
+    复杂本身不是罪，问题在于<strong>复杂度是否被隔离</strong>：如果界面失效能被限制在"无法起飞"而不是"空中解体"，
+    复杂度就是可管理的；反之，复杂度会直接转化为灾难性风险。
+  </p>
+
+  <h3><span class="h3n">10.2</span>优势与短板</h3>
+
+  <div class="grid2">
+    <div class="card" style="padding:22px">
+      <span class="k" style="color:#0d8f74">结构性优势</span>
+      <ul style="margin:6px 0 0;padding-left:1.1em;font-size:14px">
+        <li>陆行体可作为移动补能站与机库，降低对地面基础设施的依赖</li>
+        <li>分体设计使飞行体可独立迭代、独立取证</li>
+        <li>陆行段速度低、能量需求小，整体运行风险剖面优于全程飞行方案</li>
+        <li>有人驾驶保留了最终人工兜底能力</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:22px">
+      <span class="k" style="color:#b32436">结构性短板</span>
+      <ul style="margin:6px 0 0;padding-left:1.1em;font-size:14px">
+        <li>界面是唯一的三域耦合点，缺乏成熟标准与历史数据支撑</li>
+        <li>双体系合规导致验证成本与周期显著上升</li>
+        <li>地面作业阶段风险暴露高、监管口径不清</li>
+        <li>分体构型使"整机坠撞"与"分离失效"两类极端场景叠加</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3><span class="h3n">10.3</span>暴露出的标准空白</h3>
+
+  <p>
+    分析过程中反复出现"找不到依据"的情况，这本身就是一种发现。至少有三处空白值得向局方提出：
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>表 10-2　标准空白与建议</caption>
+      <thead><tr><th style="width:8%" class="c">编号</th><th style="width:30%">空白</th><th style="width:30%">现实影响</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><code>G1</code></td><td>分离/对接界面的安全性评估方法与判据缺失</td><td>企业各自定义，审定方无对标依据，易反复</td><td>建议形成专用条件，明确互锁、指示、试验要求</td></tr>
+        <tr><td class="c"><code>G2</code></td><td>双模态产品的安全责任边界未定义</td><td>分离瞬间的责任转移无法律与技术共识</td><td>在运行规范中明确"状态—责任"映射表</td></tr>
+        <tr><td class="c"><code>G3</code></td><td>地面作业阶段的风险暴露与统计口径缺失</td><td>地面事故不计入飞行安全指标，形成盲区</td><td>建议以"任务小时"替代"飞行小时"作为分母</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    这三处空白的共同点：它们都不是"技术做不到"，而是"规则没写"。对一款 2026 年进入交付阶段的产品而言，
+    <strong>参与规则制定本身就是一种安全投入</strong>——等到事故后再补规则，代价会高出一个数量级。
+  </p>
+</section>
+
+<section id="s11">
+  <div class="sec-head"><span class="sec-num">11</span><h2>结论与建议</h2></div>
+
+  <h3><span class="h3n">11.1</span>五条结论</h3>
+
+  <ol class="steps">
+    <li><b>风险重心在界面，不在部件。</b>　15 项功能危险中有 5 项直接源于界面或状态，占比三分之一；FMEA 榜首是锁位传感器误报。安全投入应从"提高可靠性"转向"让状态不可欺骗"。</li>
+    <li><b>3 个一阶割集必须消除，不能靠概率论证。</b>　高压母线、电池热失控、空中误分离三条路径上，冗余不生效。对一阶割集做 10⁻⁹ 的定量论证，本质是把安全性寄托在元器件质量上。</li>
+    <li><b>共同根因是"状态真实性"。</b>　FTA、FMEA、STPA 三条独立路径指向同一处：系统对自身状态的认知一旦失真，所有冗余会在同一刻失效。</li>
+    <li><b>人为因素需要架构级解决，而不是培训级解决。</b>　模式混淆、自动化惊讶、角色冲突（飞行员兼地面指挥）无法靠"更严格的训练"消除，必须靠权限设计、状态显式化与独立监护。</li>
+    <li><b>双模态带来真实的标准空白。</b>　界面评估方法、责任边界、地面作业统计口径三处无依据，企业应主动参与规则形成。</li>
+  </ol>
+
+  <h3><span class="h3n">11.2</span>三项设计建议</h3>
+
+  <div class="cards">
+    <div class="card"><span class="k">D1 · 界面</span><h4>起飞许可改为三重与门</h4><p>传感器 A + 传感器 B + 机械指示窗三者同时成立才允许起飞，任一路径独立供电、独立信号链。</p></div>
+    <div class="card"><span class="k">D2 · 能量</span><h4>能量通路物理隔离</h4><p>采用双母线分区供电；"对接直供"改为常开隔离 + 单向供电，或直接取消，仅保留地面慢充。</p></div>
+    <div class="card"><span class="k">D3 · 人机</span><h4>模式状态三态显式</h4><p>地面/转换/飞行三态以颜色 + 文字 + 语音三重呈现，转换须经确认态，包线保护不可被持续抑制。</p></div>
+  </div>
+
+  <h3><span class="h3n">11.3</span>两项运行限制建议</h3>
+
+  <ul>
+    <li><b>L1 环境包线</b>：起降风速 ≤ 8 m/s、阵风 ≤ 12 m/s，能见度 ≥ 5 km、云底高 ≥ 300 m，初始仅限昼间目视运行。</li>
+    <li><b>L2 作业区管理</b>：分离/对接作业区半径 ≥ 30 m 净空，设独立地面安全员并赋予"一票叫停"权。</li>
+  </ul>
+
+  <h3><span class="h3n">11.4</span>两项标准建议</h3>
+
+  <ul>
+    <li><b>S1</b>：就"分体式飞行汽车对接界面"向局方提交专用条件建议，明确互锁逻辑、状态指示与循环试验要求。</li>
+    <li><b>S2</b>：建立企业级"对接/分离循环试验规范"，作为型号审定中该界面的符合性证据来源。</li>
+  </ul>
+
+  <h3><span class="h3n">11.5</span>本报告的局限</h3>
+
+  <div class="note warn">
+    <span class="tag">诚实的边界</span>
+    <p style="margin:0">
+      第一，产品未公开完整设计资料，参数与失效率为公开资料 + 工程假设，<strong>未做严格的定量概率计算</strong>；
+      第二，未覆盖制造一致性、供应链与软件供应链安全；第三，未做成本—收益分析，无法判断某些建议在商业上是否可行；
+      第四，对标数据来自公开报道，可能存在偏差。上述结论应视为<strong>方向性判断</strong>，而非审定结论。
+    </p>
+  </div>
+
+  <div class="note key">
+    <span class="tag">最后一句</span>
+    <p style="margin:0">
+      飞行汽车的安全，不是把飞机的标准搬到汽车上，也不是把汽车的成本控制搬到飞机上。
+      它要求回答一个此前从未被认真回答的问题：<strong>当一台机器同时属于两个世界时，它的安全由谁来定义、由谁来兜底。</strong>
+      陆地航母给出的答案是"用一个界面把两个世界缝起来"——那么，这个缝，就是全部安全的所在。
+    </p>
+  </div>
+</section>
+
+<section id="s12">
+  <div class="sec-head"><span class="sec-num">12</span><h2>附录</h2></div>
+
+  <h3><span class="h3n">A</span>缩略语</h3>
+  <div class="tw tbl-sm">
+    <table>
+      <caption>表 A-1　缩略语对照</caption>
+      <thead><tr><th style="width:16%">缩写</th><th style="width:40%">英文</th><th>中文</th></tr></thead>
+      <tbody>
+        <tr><td><code>PHL</code></td><td>Preliminary Hazard List</td><td>初步危险清单</td></tr>
+        <tr><td><code>FHA</code></td><td>Functional Hazard Assessment</td><td>功能危险评估</td></tr>
+        <tr><td><code>PSSA</code></td><td>Preliminary System Safety Assessment</td><td>初步系统安全性评估</td></tr>
+        <tr><td><code>SSA</code></td><td>System Safety Assessment</td><td>系统安全性评估</td></tr>
+        <tr><td><code>FTA</code></td><td>Fault Tree Analysis</td><td>故障树分析</td></tr>
+        <tr><td><code>FMEA</code></td><td>Failure Mode and Effects Analysis</td><td>失效模式与影响分析</td></tr>
+        <tr><td><code>STPA</code></td><td>System-Theoretic Process Analysis</td><td>系统理论过程分析</td></tr>
+        <tr><td><code>UCA</code></td><td>Unsafe Control Action</td><td>非安全控制行为</td></tr>
+        <tr><td><code>CCA</code></td><td>Common Cause Analysis</td><td>共因分析</td></tr>
+        <tr><td><code>ZSA</code></td><td>Zonal Safety Analysis</td><td>区域安全分析</td></tr>
+        <tr><td><code>DAL</code></td><td>Development Assurance Level</td><td>研制保证等级</td></tr>
+        <tr><td><code>DEP</code></td><td>Distributed Electric Propulsion</td><td>分布式电推进</td></tr>
+        <tr><td><code>DAA</code></td><td>Detect and Avoid</td><td>探测与避让</td></tr>
+        <tr><td><code>MOC</code></td><td>Means of Compliance</td><td>符合性方法</td></tr>
+        <tr><td><code>SPI</code></td><td>Safety Performance Indicator</td><td>安全绩效指标</td></tr>
+        <tr><td><code>SMS</code></td><td>Safety Management System</td><td>安全管理体系</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="h3n">B</span>主要参考标准</h3>
+  <div class="tw tbl-sm">
+    <table>
+      <thead><tr><th style="width:24%">文件</th><th>名称 / 用途</th></tr></thead>
+      <tbody>
+        <tr><td>SAE ARP4754B</td><td>民用飞机与系统研制指南（研制保证流程）</td></tr>
+        <tr><td>SAE ARP4761A</td><td>民用机载系统安全性评估指南（FHA/PSSA/SSA/CCA）</td></tr>
+        <tr><td>EASA SC-VTOL-01</td><td>垂直起降航空器专用条件（失效分类与概率目标）</td></tr>
+        <tr><td>RTCA DO-178C</td><td>机载系统与设备合格审定中的软件考虑</td></tr>
+        <tr><td>RTCA DO-254</td><td>机载电子硬件设计保证指南</td></tr>
+        <tr><td>RTCA DO-311A</td><td>可充锂电池系统最低运行性能标准</td></tr>
+        <tr><td>RTCA DO-326A / DO-356A</td><td>适航安全流程与持续适航</td></tr>
+        <tr><td>ASTM F3230</td><td>eVTOL 安全性评估标准实践</td></tr>
+        <tr><td>ISO 26262</td><td>道路车辆功能安全</td></tr>
+        <tr><td>GB 7258</td><td>机动车运行安全技术条件</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="h3n">C</span>关键假设清单</h3>
+  <ol>
+    <li>飞行体为六旋翼分布式电推进构型，2 名乘员（1 驾驶 + 1 乘员）。</li>
+    <li>单架次飞行时间 20–25 min，巡航速度约 100–130 km/h。</li>
+    <li>分离/对接为地面作业，飞行体在陆行体上方完成垂直起飞与降落对接。</li>
+    <li>FMEA 的 S/O/D 打分为工程判断，用于相对排序，不代表实测数据。</li>
+    <li>风险矩阵的"可能性"取值参照同类产品试飞经验，未使用本型号数据。</li>
+    <li>所有 ★ 标注项均需以企业正式技术资料替换后方可用于工程决策。</li>
+  </ol>
+
+  <hr>
+  <p style="font-size:13px;color:#6b7f92">
+    本报告为《飞行汽车技术基础》课程作业-2，采用静态网页形式提交。全部图表由作者绘制，参数与结论以公开资料与工程推理为基础，
+    不代表任何企业或监管机构立场。
+  </p>
+</section>
+
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-in">
+    <div class="footer-grid">
+      <div>
+        <h5>关于本页</h5>
+        <p style="margin:0;line-height:1.9">
+          课程作业-2 · 针对飞行汽车某技术/产品的全方位安全分析。<br>
+          分析对象为小鹏汇天「陆地航母」分体式飞行汽车，
+          方法体系对齐 ARP4761A 安全性评估流程，并叠加 STPA 处理人-机-系统交互。
+        </p>
+      </div>
+      <div>
+        <h5>主要标准</h5>
+        <ul>
+          <li>SAE ARP4754B / ARP4761A</li>
+          <li>EASA SC-VTOL-01</li>
+          <li>RTCA DO-178C / DO-254</li>
+          <li>RTCA DO-311A / DO-326A</li>
+        </ul>
+      </div>
+      <div>
+        <h5>提交信息</h5>
+        <ul>
+          <li>姓名：<span id="stu-name">刘宇彤</span></li>
+          <li>学号：<span id="stu-id">15231001</span></li>
+          <li>课程：飞行汽车技术基础</li>
+          <li>入口：<code>/index.html</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-btm">
+      <span>© 2026 · 刘宇彤 15231001 · 本页为课程作业，非官方技术文件；参数与结论仅供教学分析使用。</span>
+      <span>Built as a static site · GitHub Pages ready</span>
+    </div>
+  </div>
+</footer>
+
+<button id="totop" aria-label="回到顶部" title="回到顶部">↑</button>
+<script src="assets/app.js"></script>
+</body>
+</html>
